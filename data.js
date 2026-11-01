@@ -7,8 +7,8 @@ window.CV_DATA = {
     "github": "https://github.com/ruhui-liu",
     "aminer": "https://www.aminer.cn/profile/638b6e6fcba47807f61b79d2",
     "updated": "2026-11-01",
-    "cvEn": "assets/Ruhui_Liu_CV_English_Public.pdf",
-    "cvZh": "assets/Ruhui_Liu_CV_Chinese_Public.pdf"
+    "cvEn": "assets/Ruhui_Liu_CV_English_Public.pdf?v=20261101",
+    "cvZh": "assets/Ruhui_Liu_CV_Chinese_Public.pdf?v=20261101"
   },
   "publications": [
     {
