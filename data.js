@@ -6,7 +6,7 @@ window.CV_DATA = {
     "email": "liuruhui1996@gmail.com",
     "github": "https://github.com/ruhui-liu",
     "aminer": "https://www.aminer.cn/profile/638b6e6fcba47807f61b79d2",
-    "updated": "2026-10-15",
+    "updated": "2026-11-01",
     "cvEn": "assets/Ruhui_Liu_CV_English_Public.pdf",
     "cvZh": "assets/Ruhui_Liu_CV_Chinese_Public.pdf"
   },
@@ -193,6 +193,19 @@ window.CV_DATA = {
     },
     {
       "id": "S1",
+      "title": "ANCHOR: Anchor–Residual Activation Decomposition for Narrow-Width Digital CIM Inference of Low-Bit LLMs",
+      "titleZh": "ANCHOR：面向低比特大语言模型窄位宽数字存内计算推理的锚点—残差激活分解",
+      "authors": "R. Zhang, Y. Zhang, T. Mei, C. Pei, Y. Xiao, H. Yamauchi, and R. Liu",
+      "correspondingAuthor": true,
+      "venue": "ACM/IEEE Design Automation Conference (DAC)",
+      "short": "DAC",
+      "year": 2027,
+      "details": "",
+      "category": "submitted",
+      "status": "submitted"
+    },
+    {
+      "id": "S2",
       "title": "TWIN-CiM: A Transposable SRAM Computation-in-Memory for Spiking Neural Networks with Bitline-Integrated Neurons and Winner-Triggered On-Chip Learning Support",
       "titleZh": "TWIN-CiM：采用位线集成神经元、支持赢家触发片上学习的可转置 SRAM 存内计算架构",
       "authors": "R. Liu, R. Zhang, Z. Zheng, N. Misawa, C. Matsui, and K. Takeuchi",
@@ -202,25 +215,13 @@ window.CV_DATA = {
       "details": "",
       "category": "submitted",
       "status": "submitted"
-    },
-    {
-      "id": "S2",
-      "title": "Hybrid-Domain SRAM-Based Computation-in-Memory with Reconfigurable-Precision FP/INT MAC Capability for AI Workloads",
-      "titleZh": "面向人工智能工作负载、支持可重构精度 FP/INT 乘加运算的混合域 SRAM 存内计算",
-      "authors": "R. Liu, Y. Zhang, R. Zhang, Z. Zheng, N. Misawa, C. Matsui, and K. Takeuchi",
-      "venue": "IEICE Transactions on Electronics",
-      "short": "IEICE",
-      "year": 2026,
-      "details": "",
-      "category": "submitted",
-      "status": "under-review"
     }
   ],
   "projects": [
     {
       "title": {
-        "en": "ResQuant: Dual-Rail Quantization and CIM Acceleration",
-        "zh": "ResQuant：双轨量化与存内计算加速"
+        "en": "ANCHOR: Anchor–Residual Decomposition for Digital CIM Acceleration",
+        "zh": "ANCHOR：锚点—残差激活分解与数字存内计算加速"
       },
       "date": {
         "en": "Jun 2025 – Present",
@@ -228,21 +229,35 @@ window.CV_DATA = {
       },
       "items": {
         "en": [
-          "Led the co-design of the ResQuant dual-rail hierarchical floating-point quantizer and its CIM accelerator architecture for LLM inference.",
-          "Combines kernel–residual decomposition and quantization-error compensation with asymmetric CIM datapaths and coordinated scheduling to improve outlier tolerance and low-bit computation efficiency.",
-          "Completed the quantization scheme and preliminary evaluations on OPT-6.7B and Llama2-7B. Planned submission to DAC 2027."
+          "Lead the algorithm–architecture co-design of ANCHOR for narrow-width digital CIM inference of low-bit LLMs.",
+          "Combine variance-aware smoothing and alignment-aware quantization with heterogeneous anchor/residual CIM datapaths, bounding aligned residual operands to 4–10 bits.",
+          "28-nm gate-level characterization and system modeling across six LLMs show geometric-mean 2.25× speedup and 1.56× energy efficiency over OutlierCIM. Submitted to DAC 2027 as corresponding author."
         ],
         "zh": [
-          "主导面向 LLM 推理的 ResQuant 双轨分层浮点量化器与 CIM 加速器架构的协同设计。",
-          "结合核—残差分解（kernel–residual decomposition）与量化误差补偿，采用非对称 CIM 数据通路及协同调度，提高异常值容忍度和低比特计算效率。",
-          "已完成量化方案及 OPT-6.7B、Llama2-7B 的初步评估，计划投稿至 DAC 2027。"
+          "主导 ANCHOR 算法与异构数字 CIM 架构协同设计，带领团队开展面向低比特 LLM 推理的研究。",
+          "结合锚点—残差激活分解、方差感知平滑及对齐感知量化，将对齐后的残差操作数约束为 4–10 bit，采用移位加法锚点路径与稠密残差路径执行计算。",
+          "基于 28-nm 门级表征与系统建模，在六个 LLM 上相对 OutlierCIM 实现几何平均 2.25 倍加速和 1.56 倍能效；以通讯作者身份投稿至 DAC 2027。"
+        ]
+      },
+      "role": {
+        "en": "Principal Investigator (PI) and Project Initiator",
+        "zh": "项目发起人及团队负责人（PI）"
+      },
+      "summary": {
+        "en": [
+          "Lead algorithm–architecture co-design for low-bit LLM inference using anchor–residual activation decomposition, variance-aware smoothing, alignment-aware quantization, and heterogeneous digital CIM datapaths.",
+          "28-nm gate-level characterization and system modeling across six LLMs: geometric-mean 2.25× speedup and 1.56× energy efficiency over OutlierCIM. Submitted to DAC 2027; corresponding author."
+        ],
+        "zh": [
+          "主导面向低比特 LLM 推理的算法与异构数字 CIM 架构协同设计，结合锚点—残差激活分解、方差感知平滑与对齐感知量化。",
+          "基于 28-nm 门级表征与系统建模，在六个 LLM 上相对 OutlierCIM 实现几何平均 2.25 倍加速和 1.56 倍能效；以通讯作者身份投稿至 DAC 2027。"
         ]
       }
     },
     {
       "title": {
-        "en": "CIM Macro for LLM Acceleration",
-        "zh": "面向大语言模型加速的存内计算宏单元"
+        "en": "CIM Compiler and IP Development for LLM Acceleration",
+        "zh": "面向大语言模型的高效 CIM Compiler 与 IP 开发"
       },
       "date": {
         "en": "Jun 2025 – Present",
@@ -250,14 +265,28 @@ window.CV_DATA = {
       },
       "items": {
         "en": [
-          "Lead CIM macro development, coordinating circuit design, simulation, and verification while mentoring Ph.D. students.",
-          "Investigate energy-efficient CIM circuits and their integration with accelerator systems for LLM inference.",
+          "Lead efficient CIM compiler development for LLM workloads, directing architecture and circuit design and verification while mentoring Ph.D. students.",
+          "Completed the development of reusable CIM IP for integration into LLM accelerators.",
           "Ongoing project; tape-out planned for January 2027. Planned submission to ISSCC 2028; not yet submitted."
         ],
         "zh": [
-          "主导存内计算宏单元研发，带领团队并指导博士生开展电路设计、仿真与验证。",
-          "面向大语言模型推理，研究高能效存内计算电路及其与加速器系统的协同设计。",
+          "主导面向 LLM 加速的高效 CIM Compiler 开发，带领团队并指导博士生开展架构、电路设计及验证。",
+          "已完成 CIM 设计的 IP 化，支持面向 LLM 加速器的设计复用与系统集成。",
           "项目进行中，计划于 2027 年 1 月流片，并计划投稿至 ISSCC 2028（尚未投稿）。"
+        ]
+      },
+      "role": {
+        "en": "Principal Investigator (PI) and Project Initiator",
+        "zh": "项目发起人及团队负责人（PI）"
+      },
+      "summary": {
+        "en": [
+          "Lead efficient CIM compiler development for LLM acceleration, directing architecture and circuit design and verification, leading the team, and mentoring Ph.D. students. Completed reusable CIM IP development for accelerator integration.",
+          "In progress. Tape-out planned for January 2027; ISSCC 2028 submission planned, not yet submitted."
+        ],
+        "zh": [
+          "主导面向 LLM 加速的高效 CIM Compiler 开发，带领团队并指导博士生开展架构、电路设计及验证；已完成 CIM 设计的 IP 化，支持加速器集成与设计复用。",
+          "项目进行中；计划于 2027 年 1 月流片，计划投稿 ISSCC 2028，尚未投稿。"
         ]
       }
     },
@@ -296,12 +325,12 @@ window.CV_DATA = {
         "en": [
           "Developed a hybrid-domain SRAM CIM architecture with shared FP/INT computing units, reconfigurable exponent handling, and adaptive weight mapping.",
           "The fabricated 16-kb, 128-channel macro supports mixed-precision FP/INT computation and achieves up to 2.06× higher area efficiency than prior FP-CIM designs after normalization for technology node and channel count.",
-          "First-author paper presented at SSDM 2025. Extended journal manuscript under review at IEICE Transactions on Electronics."
+          "First-author paper presented at SSDM 2025."
         ],
         "zh": [
           "开发混合域 SRAM CIM 架构，采用共享 FP/INT 计算单元、可重构指数处理和自适应权重映射。",
           "已流片的 16-kb、128 通道宏单元支持混合精度 FP/INT 运算；经工艺节点和通道数量归一化后，面积效率最高为既有 FP-CIM 设计的 2.06×。",
-          "第一作者论文发表于 SSDM 2025；扩展期刊稿件已投至 IEICE Transactions on Electronics，目前审稿中。"
+          "第一作者论文发表于 SSDM 2025。"
         ]
       }
     },
@@ -446,7 +475,7 @@ window.CV_DATA = {
       },
       "school": {
         "en": "National Tsing Hua University",
-        "zh": "国立清华大学（台湾新竹）"
+        "zh": "国立清华大学（中国台湾新竹）"
       },
       "degree": {
         "en": "M.S. · Electrical Engineering",
@@ -472,7 +501,7 @@ window.CV_DATA = {
       },
       "school": {
         "en": "I-Shou University",
-        "zh": "义守大学（台湾高雄）"
+        "zh": "义守大学（中国台湾高雄）"
       },
       "degree": {
         "en": "B.S. · Communication Engineering",

@@ -28,4 +28,4 @@ For local preview, run `python -m http.server 4173 --bind 127.0.0.1` in this dir
 
 ## Content provenance
 
-Prepared from the owner's Chinese and English CVs on October 15, 2026. Manuscript status is the owner's reported status on that date. Publication search links open title searches, not hosted copies of papers. No unpublished manuscript PDFs are distributed with this website.
+Prepared from the owner's Chinese and English CVs on November 1, 2026. Manuscript status is the owner's reported status on that date. Publication search links open title searches, not hosted copies of papers. No unpublished manuscript PDFs are distributed with this website.
