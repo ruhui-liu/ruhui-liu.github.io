@@ -1,116 +1,311 @@
-/* No build step or third-party runtime is required. */
-(() => {
-  'use strict';
-  const data = window.CV_DATA;
-  const profile = data.profile;
-  let language = 'en';
-  try { language = localStorage.getItem('ruhui-language') === 'zh' ? 'zh' : 'en'; } catch (_) { /* Browser storage may be unavailable. */ }
-  const labels = {
-    en: {
-      nav: ['Research','Publications','Experience','Education','Contact'],
-      research:'Research', publications:'Publications', experience:'Experience', education:'Education',contact:'Contact',
-      eyebrow:'Memory circuits · Compute-in-memory · AI hardware',
-      role:'Ph.D. Student, The University of Tokyo', lab:'Takeuchi Laboratory · Tokyo, Japan',
-      intro:'I design <strong>memory circuits and compute-in-memory systems</strong> for energy-efficient AI. My research connects custom SRAM design with hardware for large language models and neuromorphic computing.',
-      bio:'I am a Ph.D. student advised by Prof. <strong>Ken Takeuchi</strong>. Previously, I was a Memory Design Engineer at Sanechips and received my M.S. from National Tsing Hua University, advised by Prof. <strong>Meng-Fan (Marvin) Chang</strong>.',
-      cvEn:'CV · English',cvZh:'CV · 中文',email:'Email', scholar:'AMiner',location:'Tokyo, Japan',
-      notes:['8 years','of IC design experience','Academia + industry','Circuit to system'],
-      researchNote:'From custom memory circuits to AI acceleration.',
-      directions:[['Full-custom & semi-custom IC design','Memory and peripheral circuits, custom SRAM IP, memory compiler development, and compute-in-memory macros.'],['AI hardware design','Accelerator and system architectures for large language models, together with neuromorphic circuits and brain-inspired computing.']],
-      projects:'Current & recent projects',projectLabels:['LLM acceleration','LLM acceleration','Neuromorphic computing','Mixed-precision computing'],
-      collaboration:'As <strong>PI and project initiator</strong>, I define the research agenda and technical roadmap, lead the research team, and mentor Ph.D. students. Collaborators include Prof. <strong>Hiroyuki Yamauchi</strong> (Fukuoka Institute of Technology), Prof. <strong>Meng-Fan (Marvin) Chang</strong> (National Tsing Hua University), and Prof. <strong>Yunming Xiao</strong> (The Chinese University of Hong Kong, Shenzhen).',
-      earlier:'Earlier research · SRAM CIM, RNNs & CNNs',
-      pubNote:'Published work and manuscripts, with status shown explicitly.',
-      conferenceCount:'Conference papers',journalCount:'Journal papers',firstSummary:'4 × ISSCC · 5 × JSSC · 1 × VLSI · 1 × DAC',secondSummary:'Plus 1 poster and 2 submitted manuscripts',
-      filters:[['all','All'],['journal','Journals'],['conference','Conferences'],['submitted','Manuscripts'],['poster','Poster']],
-      search:'Search titles, authors, or venues',results:(n)=>`${n} ${n===1?'record':'records'} · newest first`,none:'No matching publications. Try a different title or venue.',
-      searchPaper:'Find publication ↗',corresponding:'Corresponding author',submitted:'Submitted',review:'Under review',poster:'Poster',
-      cofirst:'* Equal contribution (ISSCC 2021, C5). Author abbreviations follow the CV. Chinese titles are translations; the original English titles are retained.',
-      patent:'Patent', patentTitle:'Transpose memory unit, memory array structure, and computing method for multi-bit CNN-based computing-in-memory applications',
-      patentAuthors:'Meng-Fan Chang, Jian-Wei Su, Yen-Chi Chou, Ru-Hui Liu · Fourth inventor',patentLink:'US11392820B2 · Granted July 19, 2022 ↗',
-      workTitle:'Sanechips Technology Co., Ltd.',workRole:'Memory Design Engineer · ZTE Microelectronics · Shanghai, China',workDate:'Sep 2021 – Mar 2023',
-      workBullets:['Developed custom SRAM IP and SRAM compilers in TSMC N7, N5, N3B, and N3E FinFET processes.','Participated in multiple N5 and N3E tape-outs, spanning transistor-level design, simulation, layout, and physical / logical verification.','Designed SRAM and register-file macros, self-timed logic, and sense amplifiers; contributed to test structures, silicon bring-up, yield analysis, and low-voltage operation.'],
-      academicTitle:'Takeuchi Laboratory, The University of Tokyo',academicRole:'Research Student / Ph.D. Student · Tokyo, Japan',academicDate:'Apr 2023 – Present',academicBody:'Memory and SRAM-based CIM circuit research for AI acceleration. Principal designer and project lead for a TSMC joint development program since 2025.',
-      nthTitle:'Intelligent Memory Design Lab, National Tsing Hua University',nthRole:'M.S. Research · Hsinchu, Taiwan',nthDate:'Sep 2018 – Jul 2021',nthBody:'SRAM CIM architectures and peripheral circuits, TSMC joint development, and collaborative 28-nm / 65-nm processor tape-outs.',
-      skillsTitle:'Design practice',skills:'Full-custom and semi-custom IC flows; Cadence Virtuoso, Synopsys Custom Compiler, and circuit simulation / verification tools from Cadence, Synopsys, and Siemens EDA.',
-      languagesTitle:'Programming & languages',languages:'C, C++, Python, Verilog, MATLAB. Chinese (native), English (upper-intermediate), Japanese (JLPT N1).',
-      scholarship:'Also selected for the CSC–Japanese Government doctoral scholarship cooperation program in February 2023. Funding is provided by Japan.',
-      contactTitle:'Let’s connect.',contactBody:'For research discussions, academic collaboration, or opportunities in memory circuits and AI hardware.',contactAside:'Based in Tokyo, Japan.\nMemory circuits · CIM · AI hardware.',footer:'Academic profile',updated:'Updated November 2026',back:'Back to top ↑'
-    },
-    zh: {
-      nav:['研究方向','论文发表','科研与工作','教育经历','联系'],research:'研究方向',publications:'论文发表',experience:'科研与工作',education:'教育经历',contact:'联系',
-      eyebrow:'存储器电路 · 存内计算 · 人工智能硬件',role:'东京大学 · 电气工程与信息系统博士在读',lab:'竹内实验室 · 日本东京',
-      intro:'研究<strong>存储器电路与存内计算系统</strong>，面向高能效人工智能计算，连接定制 SRAM 电路设计、大语言模型加速硬件与神经形态计算。',
-      bio:'目前在东京大学师从<strong>竹内健（Ken Takeuchi）教授</strong>攻读博士。此前任中兴微电子存储器设计工程师，硕士毕业于国立清华大学，师从<strong>张孟凡（Meng-Fan / Marvin Chang）教授</strong>。',
-      cvEn:'英文简历',cvZh:'中文简历',email:'电子邮箱',scholar:'AMiner 学术主页',location:'日本东京',notes:['8 年','集成电路设计经验','学术研究 + 产业实践','从电路到系统'],
-      researchNote:'从定制存储器电路到人工智能加速系统。',
-      directions:[['定制与半定制集成电路设计','存储器及外围电路设计，涵盖定制 SRAM IP、存储器编译器开发，以及 ReRAM、MRAM、PCRAM 等新型非易失性存储器电路；存内计算电路与宏单元设计。'],['面向人工智能的硬件设计','面向大语言模型的加速器与系统架构，以及神经形态电路、仿生计算加速器与系统设计。']],
-      projects:'进行中与近期研究项目',projectLabels:['大语言模型加速','大语言模型加速','神经形态计算','混合精度计算'],
-      collaboration:'作为<strong>项目发起人及团队负责人（PI）</strong>，自主制定研究方向与技术路线，带领团队并指导博士生。合作对象包括<strong>福冈工业大学山内宽行教授</strong>、<strong>国立清华大学张孟凡教授</strong>及<strong>香港中文大学（深圳）肖蕴明助理教授</strong>。',earlier:'早期研究 · SRAM 存内计算、RNN 与 CNN',
-      pubNote:'区分已发表论文、海报展示与投稿中稿件。',conferenceCount:'已发表会议论文',journalCount:'已发表期刊论文',firstSummary:'4 篇 ISSCC · 5 篇 JSSC · 1 篇 VLSI · 1 篇 DAC',secondSummary:'另有 1 项海报展示与 2 篇已投稿论文',
-      filters:[['all','全部'],['journal','期刊论文'],['conference','会议论文'],['submitted','投稿中'],['poster','海报']],search:'搜索论文标题、作者或会议 / 期刊',results:(n)=>`${n} 条记录 · 按年份降序`,none:'未找到匹配论文，请尝试其他关键词。',searchPaper:'检索论文 ↗',corresponding:'通讯作者',submitted:'已投稿',review:'审稿中',poster:'海报展示',
-      cofirst:'* 共同第一作者（ISSCC 2021，C5）。作者缩写沿用 CV。中文标题为译名，同时保留正式英文标题。',patent:'专利',
-      patentTitle:'用于多比特卷积神经网络存内计算的转置存储器单元、转置存储器阵列结构及其计算方法',patentAuthors:'Meng-Fan Chang、Jian-Wei Su、Yen-Chi Chou、Ru-Hui Liu · 第四发明人',patentLink:'US11392820B2 · 2022 年 7 月 19 日授权 ↗',
-      workTitle:'中兴微电子',workRole:'存储器设计工程师 · 中国上海',workDate:'2021.09 – 2023.03',workBullets:['负责定制 SRAM IP 与 SRAM compiler 开发，涉及 TSMC N7、N5、N3B、N3E 先进 FinFET 工艺。','参与多次 N5 与 N3E 流片，涵盖晶体管级电路设计、仿真、版图实现及物理与逻辑验证。','设计 SRAM 与寄存器文件宏单元、自定时逻辑和灵敏放大器；参与测试结构、芯片上电调试、良率分析及低电压工作验证。'],
-      academicTitle:'东京大学竹内实验室',academicRole:'研究生 / 博士生 · 日本东京',academicDate:'2023.04 – 至今',academicBody:'主导面向人工智能加速的存储器与 SRAM 存内计算电路研究。自 2025 年起担任 TSMC 联合开发计划的主要设计者与项目负责人。',
-      nthTitle:'国立清华大学智能存储器设计实验室（iMDL）',nthRole:'硕士研究 · 中国台湾新竹',nthDate:'2018.09 – 2021.07',nthBody:'研究 SRAM 存内计算架构与外围电路，参与 TSMC 联合开发计划，以及采用 28-nm 和 65-nm CMOS 工艺的合作处理器流片项目。',
-      skillsTitle:'设计实践',skills:'熟悉定制与半定制 IC 设计全流程；使用 Cadence Virtuoso、Synopsys Custom Compiler，以及 Cadence、Synopsys 和 Siemens EDA 的电路仿真与验证工具。',languagesTitle:'编程与语言',languages:'C、C++、Python、Verilog、MATLAB。中文（母语）、英语（中高级）、日语（已通过 JLPT N1）。',scholarship:'2023 年 2 月获国家留学基金委国家公派留学资格（日本政府博士生奖学金合作项目，资助由日方提供）。',
-      contactTitle:'欢迎联系。',contactBody:'欢迎就存储器电路、存内计算和人工智能硬件开展学术交流、研究合作与工作机会沟通。',contactAside:'现居日本东京。\n存储器电路 · 存内计算 · 人工智能硬件。',footer:'个人学术主页',updated:'更新于 2026 年 11 月',back:'返回顶部 ↑'
-    }
+'use strict';
+(function profileSite(){
+
+  const {profile,projects,publications:papers,education}=window.CV_DATA;
+  const {chip,thumb}=window.Illustrations;
+  const $=s=>document.querySelector(s);
+  const $$=s=>Array.from(document.querySelectorAll(s));
+  const safe=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const icons={
+    arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+    launch:'<path d="M5 19 19 5M5 5h14v14"/>',
+    down:'<path d="m5 9 7 7 7-7"/>',
+    download:'<path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/>',
+    mail:'<rect x="2.5" y="4.5" width="19" height="15" rx="2.2"/><path d="m3 6 9 7 9-7"/>',
+    globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/>',
+    book:'<path d="M3 4c3-.8 6-.3 9 1.2C15 3.7 18 3 21 4v15c-3-.8-6-.3-9 1.2C9 18.7 6 18 3 19V4zm9 1v15"/>',
+    github:'<path fill="currentColor" stroke="none" d="M12 .8A11.45 11.45 0 0 0 8.38 23.1c.57.1.78-.24.78-.55v-2.13c-3.2.69-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.22-1.27-5.22-5.68 0-1.26.45-2.28 1.18-3.09-.13-.29-.52-1.46.11-3.04 0 0 .96-.31 3.16 1.17a10.89 10.89 0 0 1 5.75 0C17.12 5.2 18.08 5.5 18.08 5.5c.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.68 5.39-5.24 5.68.41.35.78 1.06.78 2.14v3.1c0 .31.21.66.79.55A11.45 11.45 0 0 0 12 .8"/>',
+    search:'<circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/>',
+    close:'<path d="m5 5 14 14M19 5 5 19"/>',
+    menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
+    up:'<path d="M12 21V3M5 10l7-7 7 7"/>',
+    copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/>',
+    plus:'<path d="M4 12h16M12 4v16"/>',
+    minus:'<path d="M4 12h16"/>',
+    pin:'<path d="M12 22s7-7 7-13A7 7 0 1 0 5 9c0 6 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/>'
   };
-  const escape = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const text = value => typeof value === 'object' ? value[language] : value;
-  const heading = (number,key,extra='') => `<div class="section-heading"><h2 id="${key}-title"><span class="section-number">${number}</span>${labels[language][key]}</h2>${extra?`<p class="section-note">${extra}</p>`:''}</div>`;
-  const external = (href,label,cls='') => `<a href="${escape(href)}" class="${cls}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-  const authors = value => escape(value).replace(/(Ru-Hui Liu|R\. Liu)/g,'<strong>$1</strong>');
-  let filter='all';
-  let query='';
-
-  function renderPublications() {
-    const t=labels[language];
-    const records=data.publications.filter(p=> (filter==='all'||filter===p.category&&p.status!=='poster'||filter==='poster'&&p.status==='poster') && `${p.title} ${p.titleZh} ${p.authors} ${p.venue} ${p.short} ${p.year}`.toLowerCase().includes(query.toLowerCase())).sort((a,b)=>b.year-a.year);
-    document.getElementById('results-info').textContent=t.results(records.length);
-    document.getElementById('publication-list').innerHTML=records.length?records.map(p=>{
-      const status=p.status==='submitted'?t.submitted:p.status==='under-review'?t.review:p.status==='poster'?t.poster:'';
-      const mainTitle=language==='zh'&&p.titleZh?p.titleZh:p.title;
-      const venueMarkup=['ISSCC','JSSC','VLSI','DAC','ISCAS'].includes(p.short)?`<strong><em>${escape(p.venue)}</em></strong>`:`<em>${escape(p.venue)}</em>`;
-      return `<li class="publication"><div class="pub-year">${p.year}<span class="pub-id">[${p.id}]</span></div><article><h3>${escape(mainTitle)}</h3>${language==='zh'&&p.titleZh?`<p class="translated-title" lang="en">${escape(p.title)}</p>`:''}<p class="authors">${authors(p.authors)}${p.correspondingAuthor?` <strong>(${t.corresponding})</strong>`:''}</p><p class="venue">${venueMarkup}${p.details?`, ${escape(p.details)}`:''}</p><div class="pub-bottom">${status?`<span class="tag ${p.category==='submitted'?'status-pending':''}">${status}</span>`:''}${p.status==='published'||p.status==='poster'?external('https://scholar.google.com/scholar?q='+encodeURIComponent('"'+p.title+'"'),t.searchPaper):''}</div></article></li>`;
-    }).join(''):`<li class="no-results">${t.none}</li>`;
+  const icon=(id,size=18)=>`<svg aria-hidden="true" focusable="false" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons[id]}</svg>`;
+  const external=(url,html,cls='')=>`<a class="${cls}" href="${safe(url)}" target="_blank" rel="noopener noreferrer">${html}</a>`;
+  const dialog=$('#detail'), params=new URLSearchParams(location.search);
+  let lang=params.get('lang');
+  if(!['zh','en'].includes(lang)){
+    try { lang=localStorage.getItem('ruhui-language'); }catch{}
+  }
+  let zh=lang==='zh';
+  const t=(en,cn)=>zh?cn:en;
+  const loc=x=>x[zh?'zh':'en'];
+  const project=id=>projects.find(p=>p.id===id), paper=id=>papers.find(p=>p.id===id);
+  let filter='all', search='', expanded=false, allProjects=false, activeGroup='all', observer, timer;
+  const pubStatus=k=>({
+    published:t('Published','已发表'),poster:t('Poster','海报'),accepted:t('Accepted · Oral','已录用 · 口头报告'),
+    preparing:t('In preparation','准备中'),submitted:t('Submitted','已投稿')
+  })[k];
+  const groupName=id=>({all:t('All','全部'),memarc:'MEMARC',utokyo:t('The University of Tokyo','东京大学'),nthu:t('National Tsing Hua University','国立清华大学')})[id];
+  const cvLinks=()=>`${external(profile.cvEn,`English CV ${icon('launch',15)}`)}${external(profile.cvZh,`中文简历 ${icon('launch',15)}`)}`;
+  function header(){
+    const nav={home:t('About','简介'),research:t('Research','研究项目'),publications:t('Publications','论文与专利'),experience:t('Experience','个人经历'),contact:t('Contact','联系')};
+    $('#header').innerHTML=`<div class="wrap bar">
+      <a href="#home" class="brand"><img alt="" src="assets/favicon.svg?v=20261217" width="34" height="34">Ruhui Liu</a>
+      <nav id="nav" aria-label="${t('Navigation','页面导航')}">${Object.entries(nav).map(([id,label])=>`<a href="#${id}">${label}</a>`).join('')}</nav>
+      <div class="bar-end"><button type="button" id="language" lang="${t('zh-CN','en')}">${icon('globe',17)}${t('中文','English')}</button>
+      <button type="button" id="menu" aria-label="${t('Menu','菜单')}" aria-expanded="false" aria-controls="nav">${icon('menu',22)}</button></div></div>`;
+    $('#intro').innerHTML=`<div class="profile">
+      <div class="kicker">${t('Memory circuits & AI hardware','存储器电路与人工智能硬件')}</div>
+      <h1 id="name">${t('Ruhui Liu','刘汝晖')} <span lang="${t('zh-CN','en')}">${t('刘汝晖','Ruhui Liu')}</span></h1>
+      <div class="affiliation"><img alt="${t('Portrait of Ruhui Liu','刘汝晖近照')}" src="assets/portrait.jpg" width="62" height="62">
+      <div>${t('Ph.D. Student at <strong>The University of Tokyo</strong>','<strong>东京大学</strong>电气工程与信息系统博士在读')}<br>${t('Founder &amp; Principal Investigator of <strong>MEMARC</strong>','<strong>MEMARC</strong> 独立研究团队发起人兼负责人（PI）')}</div></div>
+      <p>${t('I design memory circuits and compute-in-memory accelerators for efficient language model inference and neuromorphic computing.','我的研究聚焦存储器电路与存内计算加速器设计，面向高能效大语言模型推理和神经形态计算。')}</p>
+      <div class="actions"><div class="cv">
+        <button type="button" id="cv-trigger" class="primary" aria-expanded="false" aria-controls="cv-versions">${icon('download',17)}${t('Download CV','下载简历')}${icon('down',14)}</button>
+        <div hidden id="cv-versions">${cvLinks()}</div></div>
+        <a href="mailto:${profile.email}">${icon('mail')}${t('Email','邮件')}</a>
+        ${external(profile.github,icon('github')+'GitHub')}
+        ${external(profile.aminer,'AMiner '+icon('launch',14))}
+      </div></div>
+      <div class="visual">${chip(zh)}</div>`;
+  }
+  function research(){
+    const featured=['anchor','blin','edram'];
+    $('#research').innerHTML=`<div class="section-head">
+      <h2 id="research-title">${t('Featured research','精选研究')}</h2>
+      <button class="text-link" type="button" id="show-projects" aria-expanded="${allProjects}" aria-controls="catalog">${t('All projects','全部项目')} ${icon('arrow',19)}</button></div>
+      <div class="features">${featured.map((id,i)=>{
+        const p=project(id);
+        const tags=[t('DAC 2027 · Submitted','DAC 2027 · 已投稿'),t('ISCAS 2027 · Oral','ISCAS 2027 · 口头报告'),t('MEMARC · Ongoing','MEMARC · 进行中')];
+        return `<a class="feature ${id}" href="#project-${id}">
+        <div class="pic">${thumb(id)}</div>
+        <div class="feature-body"><div class="tag">${tags[i]}</div><h3>${p.label} ${icon('launch',20)}</h3><p>${safe(loc(p.caption))}</p></div>
+        </a>`;
+      }).join('')}</div><div id="catalog" ${allProjects?'':'hidden'}></div>`;
+    catalog();
+  }
+  function catalog(){
+    $('#catalog').innerHTML=`<div class="section-head"><h3>${t('Research projects','研究项目')} <span class="count">${projects.length}</span></h3>
+      <button class="iconbtn" id="close-projects" aria-label="${t('Close project list','收起项目列表')}">${icon('close')}</button></div>
+      <div class="tabs" aria-label="${t('Research group','研究团队')}">${['all','memarc','utokyo','nthu'].map(k=>`<button data-group="${k}" aria-pressed="${activeGroup===k}">${groupName(k)}</button>`).join('')}</div>
+      ${projects.filter(p=>activeGroup==='all'||p.group===activeGroup).map(p=>`<a class="project-row" href="#project-${p.id}"><span class="sub">${safe(loc(p.date))}</span><strong>${safe(loc(p.title))}</strong><span class="sub">${groupName(p.group)}</span>${icon('launch',18)}</a>`).join('')}`;
+  }
+  function compare(base='OutlierCIM'){
+    const gains=base==='OutlierCIM'?['1.62','1.23']:['6.32','5.57'];
+    return `<div class="compare-head"><strong>${t('Compared with','对比基线')}</strong><div class="tabs">${['OutlierCIM','OliVe'].map(b=>`<button data-baseline="${b}" aria-pressed="${base===b}">${b}</button>`).join('')}</div></div>
+    <div class="gains" aria-live="polite"><div><b>${gains[0]}×</b>${t('Speedup at 1.0 V','加速比（1.0 V）')}</div><div><b>${gains[1]}×</b>${t('Energy efficiency at 0.6 V','相对能效（0.6 V）')}</div></div>
+    <small>${t('Geometric means over eight models. Energy efficiency normalized to 28 nm.','八个模型的几何平均值，能效归一化至 28 nm 工艺。')}</small>`;
+  }
+  function showProject(p){
+    dialog.innerHTML=`<div class="sheet"><div class="section-head"><span class="tag">${groupName(p.group)}</span><button id="close-detail" class="iconbtn" aria-label="${t('Close','关闭')}" autofocus>${icon('close',20)}</button></div>
+    <h2 id="dialog-title">${safe(loc(p.title))}</h2><div class="sub">${safe(loc(p.date))}</div>
+    ${loc(p.items).map(s=>`<p>${safe(s)}</p>`).join('')}
+    ${p.id==='anchor'?`<div id="compare">${compare()}</div>`:''}
+    ${p.papers.length?`<h3>${t('Related work','相关论文')}</h3>`:''}
+    ${p.papers.map(id=>{
+      const q=paper(id);
+      return `<div class="related"><div class="tag">${q.short} ${q.year||''} · ${pubStatus(q.status)}</div>${q.url?external(q.url,safe(q.title)+' '+icon('launch',13)):safe(q.title)}</div>`;
+    }).join('')}</div>`;
+    if(!dialog.open)dialog.showModal();
+    dialog.scrollTop=0;
   }
 
-  function render() {
-    const t=labels[language];
-    document.documentElement.lang=language==='zh'?'zh-CN':'en';
-    document.title=language==='zh'?'刘汝晖 | 存储器电路与人工智能硬件':'Ruhui Liu | Memory Circuits & AI Hardware';
-    document.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===language)));
-    document.getElementById('navigation').innerHTML=['research','publications','experience','education','contact'].map((id,i)=>`<a href="#${id}">${t.nav[i]}</a>`).join('');
-    document.getElementById('home').innerHTML=`<div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span>${t.eyebrow}</p><h1 id="hero-title">${language==='en'?profile.name:profile.nameZh}<span class="chinese-name">${language==='en'?profile.nameZh:profile.name}</span></h1><p class="role">${t.role}<br><span>${t.lab}</span></p><p class="hero-intro">${t.intro}</p><p class="hero-intro">${t.bio}</p><div class="hero-links"><a class="button-link primary" href="${profile.cvEn}" target="_blank" rel="noopener">${t.cvEn}<span aria-hidden="true">↗</span></a><a class="button-link" href="${profile.cvZh}" target="_blank" rel="noopener">${t.cvZh}<span aria-hidden="true">↗</span></a><a class="text-link" href="mailto:${profile.email}">${t.email} ↗</a>${external(profile.aminer,t.scholar+' ↗','text-link')}${profile.github?external(profile.github,'GitHub ↗','text-link'):''}</div><div class="hero-notes"><span><strong>${t.notes[0]}</strong> ${t.notes[1]}</span><span>${t.notes[2]}</span><span>${t.notes[3]}</span></div></div><figure class="portrait-wrap"><img src="assets/portrait.jpg" alt="${escape(profile.name)}" width="413" height="531" fetchpriority="high"><figcaption><span>${language==='en'?'TOKYO, JAPAN':'日本 · 东京'}</span><span>35° N / 139° E</span></figcaption></figure>`;
-    // These four projects are intentionally summarized; no manuscript or design files are hosted.
-    const shortDescriptions={
-      en:[
-        data.projects[0].summary.en,
-        data.projects[1].summary.en,
-        ['Principal architecture and circuit designer for a TSMC 22-nm joint development project supporting SNN inference and winner-triggered learning.','512 × 512 synapses; 0.66 / 0.95 fJ/SOP at 2 / 4 bits in post-layout simulation. ISCAS 2027 manuscript submitted.'],
-        ['Developed a hybrid-domain SRAM CIM architecture for mixed-precision floating-point and integer computation, fabricated in ROHM 180-nm CMOS.','16-kb, 128-channel macro. First-author paper presented at SSDM 2025.']
-      ],
-      zh:[
-        data.projects[0].summary.zh,
-        data.projects[1].summary.zh,
-        ['担任 TSMC 22-nm 联合开发项目主要架构与电路设计者，支持 SNN 推理与赢家触发学习。','512 × 512 突触；2 / 4-bit 后仿真推理能耗为 0.66 / 0.95 fJ/SOP；已投稿 ISCAS 2027。'],
-        ['开发面向混合精度浮点与整数运算的混合域 SRAM 存内计算架构，采用 ROHM 180-nm CMOS 工艺流片。','16-kb、128 通道宏单元；第一作者论文发表于 SSDM 2025。']
-      ]
-    };
-    document.getElementById('research').innerHTML=heading('01','research',t.researchNote)+`<div class="directions">${t.directions.map(d=>`<div class="direction"><h3>${d[0]}</h3><p>${d[1]}</p></div>`).join('')}</div><p class="subheading">${t.projects}</p><div class="projects">${data.projects.slice(0,4).map((p,i)=>`<article class="project"><div class="project-meta"><span class="project-label">${t.projectLabels[i]}</span>${escape(text(p.date))}</div><div><h3>${escape(text(p.title))}</h3>${p.role?`<p><strong>${escape(text(p.role))}</strong></p>`:''}<p>${shortDescriptions[language][i][0]}</p><p class="outcome">${shortDescriptions[language][i][1]}</p></div></article>`).join('')}</div><p class="collaboration">${t.collaboration}</p><details class="earlier-projects"><summary>${t.earlier}</summary><ul>${data.projects.slice(4).map(p=>`<li><strong>${escape(text(p.title))}</strong> · ${escape(text(p.date))}<br>${p.items[language].map(escape).join(' ')}</li>`).join('')}</ul></details>`;
-    document.getElementById('publications').innerHTML=heading('02','publications',t.pubNote)+`<div class="publication-summary"><div><span class="value">8</span><span class="label">${t.conferenceCount}</span></div><div><span class="value">6</span><span class="label">${t.journalCount}</span></div><div class="summary-detail">${t.firstSummary}<br>${t.secondSummary}</div></div><div class="publication-tools"><div class="filters" role="group" aria-label="${language==='en'?'Publication type':'论文类型'}">${t.filters.map(([id,title])=>`<button class="filter" type="button" data-filter="${id}" aria-pressed="${filter===id}">${title}</button>`).join('')}</div><label class="search-wrap"><span aria-hidden="true">⌕</span><span class="visually-hidden">${t.search}</span><input id="publication-search" type="search" placeholder="${t.search}" value="${escape(query)}" autocomplete="off"></label></div><p class="results-info" id="results-info" role="status" aria-live="polite"></p><ol class="publication-list" id="publication-list"></ol><p class="publication-footnote">${t.cofirst}</p><div class="patent"><div class="pub-year">2022<span class="pub-id">${t.patent}</span></div><div><h3>${t.patentTitle}</h3><p>${t.patentAuthors}</p>${external('https://patents.google.com/patent/US11392820B2/en',t.patentLink)}</div></div>`;
-    document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));renderPublications();}));
-    document.getElementById('publication-search').addEventListener('input',event=>{query=event.target.value;renderPublications();});
-    renderPublications();
-    const timeline=(date,title,role,body)=>`<article class="timeline-row"><div class="timeline-date">${date}</div><div><h3>${title}</h3><p class="timeline-role">${role}</p>${body}</div></article>`;
-    document.getElementById('experience').innerHTML=heading('03','experience')+timeline(t.academicDate,t.academicTitle,t.academicRole,`<p>${t.academicBody}</p>`)+timeline(t.workDate,t.workTitle,t.workRole,`<ul>${t.workBullets.map(s=>`<li>${s}</li>`).join('')}</ul>`)+timeline(t.nthDate,t.nthTitle,t.nthRole,`<p>${t.nthBody}</p>`)+`<div class="skill-grid"><div><h3>${t.skillsTitle}</h3><p>${t.skills}</p></div><div><h3>${t.languagesTitle}</h3><p>${t.languages}</p></div></div>`;
-    document.getElementById('education').innerHTML=heading('04','education')+data.education.map((e,i)=>timeline(text(e.date),text(e.school),text(e.degree),e.details[language].map(s=>`<p>${escape(s)}</p>`).join('')+(i===0?`<p class="scholarship-note">${t.scholarship}</p>`:''))).join('');
-    document.getElementById('contact').innerHTML=`<div class="contact-section"><div><p class="eyebrow" id="contact-title">05 / ${t.contact}</p><h2>${t.contactTitle}</h2><p>${t.contactBody}</p><a class="contact-email" href="mailto:${profile.email}">${profile.email} <span aria-hidden="true">↗</span></a></div><div class="contact-aside">${t.contactAside.split('\n').map(escape).join('<br>')}</div></div>`;
-    document.getElementById('footer').innerHTML=`<span>© ${new Date().getFullYear()} Ruhui Liu · ${t.footer}</span><span>${t.updated} · <a href="#home">${t.back}</a></span>`;
+
+  function library(){
+    const filters=[['all',t('All','全部')],['conference',t('Conferences','会议')],['journal',t('Journals','期刊')],['submitted',t('Manuscripts','稿件')],['poster',t('Poster','海报')]];
+    $('#publications').innerHTML=`<div class="section-head"><h2 id="publications-title">${t('Publications','论文与专利')}</h2>
+      <label class="search">${icon('search',19)}<input type="search" id="query" aria-label="${t('Search publications','检索论文')}" placeholder="${t('Title, venue, author or year','题名、会议期刊、作者或年份')}" value="${safe(search)}"></label></div>
+      <div class="filterline"><div class="tabs">${filters.map(([key,label])=>`<button data-filter="${key}" aria-pressed="${key===filter}">${label}</button>`).join('')}</div><span id="hits" class="sub" role="status"></span></div>
+      <div id="records"></div><div id="more"></div>
+      <aside class="patent"><div class="tag">${t('US Patent','美国专利')}</div><div>${external('https://patents.google.com/patent/US11392820B2/en',t('Transpose memory unit, memory array structure, and computing method for multi-bit CNN-based computing-in-memory applications','用于多比特卷积神经网络存内计算的转置存储器单元、存储阵列结构及计算方法')+' '+icon('launch',15))}
+        <p>Meng-Fan Chang, Jian-Wei Su, Yen-Chi Chou, <strong>Ru-Hui Liu</strong></p>
+        <small>US11392820B2 · ${t('Granted July 19, 2022','2022 年 7 月 19 日授权')}</small></div></aside>`;
+    listPapers();
   }
-  document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>{language=button.dataset.language;try{localStorage.setItem('ruhui-language',language);}catch(_){}render();}));
-  render();
+  const venue=q=>q.status==='preparing'?t('Target: ','拟投 ')+q.venue:q.venue;
+  function citation(q){
+    return `${q.authors}, “${q.title},” ${q.venue}${q.year&&!q.details?.includes(String(q.year))?', '+q.year:''}${q.details?', '+q.details.replace(/\.$/,''):''}${q.status==='published'||q.status==='poster'?'':' ('+({preparing:'in preparation',submitted:'submitted',accepted:'accepted for oral presentation'})[q.status]+')'}.${q.url?' '+q.url:''}`;
+  }
+  function listPapers(){
+    $$('#publications [data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
+    const words=search.toLowerCase().trim().split(/\s+/);
+    const hits=papers.filter(p=>{
+      const type=p.status==='poster'?'poster':p.category;
+      const haystack=[p.title,p.titleZh,p.authors,p.venue,p.year,p.short,p.status,pubStatus(p.status),p.correspondingAuthor?'通讯作者 corresponding':'',profile.name,profile.nameZh].join(' ').toLowerCase();
+      return (type===filter||filter==='all')&&words.every(word=>haystack.includes(word));
+    });
+    const visible=expanded||search.trim()||filter!=='all'?hits:hits.slice(0,6);
+    $('#hits').textContent=t(`${visible.length} of ${hits.length} records`,`显示 ${visible.length} / ${hits.length} 条`);
+    $('#records').innerHTML=visible.map(p=>{
+      const title=safe(zh?p.titleZh:p.title);
+      const name=safe(p.authors).replace(/(R\. Liu|Ru-Hui Liu)/g,'<strong>$1</strong>');
+      const authorNote=p.correspondingAuthor?t('Corresponding author','通讯作者'):p.authors.startsWith('R. Liu,')?t('First author','第一作者'):'';
+      const link=p.project?`<a href="#project-${p.project}">${t('Project','项目')} ${icon('arrow',14)}</a>`:'';
+      return `<article class="record" id="paper-${p.id}">
+        <div class="journal"><strong>${p.short}</strong><span>${p.year||t('Target venue','拟投期刊')}</span></div>
+        <div class="paper"><div class="state ${p.status}">${pubStatus(p.status)}${authorNote?' · '+authorNote:''}</div>
+        <h3>${p.url?external(p.url,title+' '+icon('launch',14)):title}</h3>${zh?`<p lang="en" class="original">${safe(p.title)}</p>`:''}
+        <p>${name}${p.equal?` <small>${t('(* Equal contribution)','（* 共同第一作者）')}</small>`:''}</p>
+        <p class="venue">${safe(venue(p))}${p.details?' · '+safe(p.details):''}</p></div>
+        <div class="paper-buttons">${link}
+        ${p.url?external(p.url,t('Paper','原文')+' '+icon('launch',14)):''}
+        <button data-copy="${p.id}" type="button" aria-label="${safe(t('Copy reference for ','复制条目信息 ')+p.title)}">${icon('copy',15)}${t('Copy citation','复制引用')}</button></div>
+      </article>`;
+    }).join('')||`<div class="no-match">${t('No matching records.','未找到匹配的记录。')} <button class="text-link" data-reset>${t('Clear filters','重置检索')}</button></div>`;
+    $('#more').innerHTML=(!search.trim()&&filter==='all')?`<button id="more-papers" type="button" aria-expanded="${expanded}">${expanded?t('Show fewer','收起列表'):t('Show all '+papers.length+' records','查看全部 '+papers.length+' 条记录')} ${icon(expanded?'minus':'plus',16)}</button>`:'';
+  }
+  function track(title,period,role,desc){
+    return `<div class="track"><div class="sub">${safe(period)}</div><div><h3>${safe(title)}</h3><div class="role">${safe(role)}</div>${desc.map(p=>`<p>${safe(p)}</p>`).join('')}</div></div>`;
+  }
+  function background(){
+    const roles=[
+      [t('The Chinese University of Hong Kong, Shenzhen','香港中文大学（深圳）'),t('Oct 2026 – Present','2026.10 – 至今'),t('Visiting Scholar','访问学者'),[t('Hosted by Prof. Yunming Xiao.','合作导师为肖蕴明助理教授。')]],
+      [t('MEMARC Independent Research Team','MEMARC 独立研究团队'),t('Jun 2025 – Present','2025.06 – 至今'),t('Founder and Principal Investigator','团队发起人兼负责人（PI）'),[
+        t('I set research priorities, lead circuit and architecture design, and mentor Ph.D. students. Our work spans SRAM, eDRAM and CCT memory cells, custom CIM circuits and accelerator design for language models.','制定研究方向，主导电路与架构设计，指导博士生。团队聚焦大模型推理，研究逻辑工艺下的 SRAM、eDRAM 和 CCT 存储单元、定制存算电路以及加速器和算法优化。'),
+        t('I collaborate with Prof. Hiroyuki Yamauchi at Fukuoka Institute of Technology, Prof. Meng-Fan Chang at National Tsing Hua University and Prof. Yunming Xiao at CUHK-Shenzhen.','与福冈工业大学山内宽行教授、国立清华大学张孟凡教授及香港中文大学（深圳）肖蕴明助理教授合作。')]],
+      [t('Takeuchi Laboratory, The University of Tokyo','东京大学竹内实验室'),t('Apr 2023 – Present','2023.04 – 至今'),t('Research Student / Ph.D. Student','研究生、博士生'),[t('I design memory circuits for language models and spiking neural networks. Since 2025 I have led a joint development project with TSMC as principal designer.','研究面向大语言模型和脉冲神经网络的存储器电路。自 2025 年起担任台积电联合开发计划的项目负责人及主要设计者。')]],
+      [t('Sanechips Technology · Shanghai','中兴微电子 · 中国上海'),t('Sep 2021 – Mar 2023','2021.09 – 2023.03'),t('Memory Design Engineer','存储器设计工程师'),[t('Developed custom SRAM IP and memory compilers in TSMC N7, N5, N3B and N3E. Contributed to multiple N5 and N3E tape-outs, from transistor-level design and verification to silicon bring-up and yield analysis.','负责台积电 N7、N5、N3B、N3E 工艺的定制 SRAM IP 和存储器编译器开发。参与多次 N5 和 N3E 流片，涵盖晶体管级设计、仿真、版图与验证、芯片上电调试和良率分析。')]],
+      [t('Intelligent Memory Design Laboratory, National Tsing Hua University','国立清华大学智能存储器设计实验室'),t('Sep 2018 – Jul 2021','2018.09 – 2021.07'),t('M.S. Research','硕士研究'),[t('Designed readout and peripheral circuits for SRAM CIM macros and contributed to 28-nm and 65-nm chip tape-outs.','研究 SRAM 存内计算架构，设计多比特读出和外围电路，参与 28 nm 和 65 nm 芯片流片。')]]
+    ];
+    $('#experience').innerHTML=`<div><h2 id="experience-title">${t('Experience','科研与工作经历')}</h2><div class="practice">
+      <strong>${t('8 years in IC design','8 年集成电路设计经验')}</strong>
+      <p>${t('Full-custom and semi-custom design, SRAM IP and memory compilers. My research interests also include ReRAM, MRAM and PCRAM circuits.','从事定制与半定制集成电路设计、SRAM IP 和存储器编译器开发。也关注 ReRAM、MRAM 和 PCRAM 等新型存储器电路。')}</p>
+      <details><summary>${t('Tools & languages','设计工具与语言')}</summary>
+      <p>Cadence Virtuoso, Synopsys Custom Compiler, Siemens EDA</p><p>C, C++, Python, Verilog, MATLAB</p><p>${t('Mandarin (native), English (upper-intermediate), Japanese (JLPT N1)','中文（母语）、英语（中高级）、日语（JLPT N1）')}</p></details></div></div><div class="timeline">${roles.map(a=>track(...a)).join('')}</div>`;
+    $('#education').innerHTML=`<h2 id="education-title">${t('Education','教育经历')}</h2><div class="timeline">${education.map((q,i)=>{
+      const details=loc(q.details).slice();
+      if(!i)details.push(t('Selected through the CSC–Japanese Government scholarship cooperation program, funded by Japan.','通过国家留学基金委与日本政府的博士生奖学金合作项目选拔，资助由日方提供。'));
+      return track(loc(q.school),loc(q.date),loc(q.degree),details);
+    }).join('')}</div>`;
+    $('#contact').innerHTML=`<div class="wrap"><div class="contact-main">
+      <div><div class="kicker">${t('Contact','联系方式')}</div>
+      <a class="address" href="mailto:${profile.email}">${profile.email} ${icon('launch',25)}</a><div class="where">${icon('pin',16)} ${t('Tokyo, Japan','日本东京')}</div></div>
+      <div class="linkgrid">${external(profile.github,'GitHub '+icon('launch',15))}${external(profile.aminer,'AMiner '+icon('launch',15))}${cvLinks()}</div>
+      </div><div class="credits"><span>© 2026 Ruhui Liu</span><span>${t('Updated December 2026','更新于 2026 年 12 月')}</span><a href="#home">${t('Back to top','回到顶部')}${icon('up',15)}</a></div></div>`;
+  }
+
+
+  function menu(el,on){
+    el.setAttribute('aria-expanded',String(on));
+    if(el.id==='menu')$('#nav').classList.toggle('open',on);
+    else $('#cv-versions').hidden=!on;
+  }
+  function toggleProjects(open){
+    allProjects=open;
+    $('#catalog').hidden=!open;
+    $('#show-projects').setAttribute('aria-expanded',String(open));
+    if(open){
+      $('#catalog').scrollIntoView({block:'start'});
+      $('#close-projects').focus({preventScroll:true});
+    }else{
+      $('#show-projects').focus({preventScroll:true});
+      $('#research').scrollIntoView();
+    }
+  }
+  function render(){
+    const locale=zh?'zh-CN':'en';
+    document.documentElement.lang=locale;
+    document.title=t('Ruhui Liu · Memory Circuits & AI Hardware','刘汝晖 · 存储器电路与人工智能硬件');
+    header();research();library();background();
+    if(observer)observer.disconnect();
+    observer=new IntersectionObserver(highlight,{rootMargin:'-16% 0px -64% 0px'});
+    $$('main>section,footer').forEach(el=>observer.observe(el));
+    highlight();
+  }
+  function highlight(){
+    let current='home';
+    for(const b of $$('#nav a')){
+      if($(b.hash).getBoundingClientRect().top<=Math.max(130,innerHeight*.33))current=b.hash.slice(1);
+    }
+    if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-5) current='contact';
+    for(const b of $$('#nav a')){
+      if(b.hash==='#'+current)b.setAttribute('aria-current','location');
+      else b.removeAttribute('aria-current');
+    }
+  }
+  async function copyRef(id){
+    const c=citation(paper(id));
+    try{
+      await navigator.clipboard.writeText(c);
+      const toast=$('#toast');
+      toast.textContent=t('Citation copied','已复制引用');toast.classList.add('visible');
+      clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('visible'),2000);
+    } catch {
+      const x=document.createElement('textarea');
+      x.value=c;x.className='citation';x.readOnly=true;
+      const el=$('#paper-'+id);
+      el.querySelector('.citation')?.remove();el.appendChild(x);x.focus();x.select();
+    }
+  }
+  function syncDetail(){
+    const target=project(location.hash.replace(/^#project-/,''));
+    if(target)showProject(target);
+    else if(dialog.open)dialog.close();
+  }
+  function closeDetail(){
+    if(history.state?.panel){history.back();return;}
+    history.replaceState(null,'',location.pathname+location.search+'#research');
+    dialog.close();$('#research').scrollIntoView();
+  }
+  document.addEventListener('click',e=>{
+    const button=e.target.closest('button,a');
+    if(!e.target.closest('.cv')||button?.tagName==='A')menu($('#cv-trigger'),false);
+    if(!e.target.closest('#menu'))menu($('#menu'),false);
+    if(!button)return;
+    const id=button.id,d=button.dataset;
+    if(id==='menu'||id==='cv-trigger')menu(button,button.getAttribute('aria-expanded')!=='true');
+    if(id==='language'){
+      const at=$('#nav [aria-current]')?.hash;
+      zh=!zh;$('#toast').classList.remove('visible');
+      try{localStorage.setItem('ruhui-language',zh?'zh':'en');}catch{}
+      const u=new URL(location.href);u.searchParams.set('lang',zh?'zh':'en');
+      history.replaceState(null,'',u);render();$('#language').focus({preventScroll:true});
+      if(at&&at!=='#home')$(at).scrollIntoView({behavior:'instant'});
+    }
+    if(id==='show-projects')toggleProjects(!allProjects);
+    if(id==='close-projects')toggleProjects(false);
+    if(d.group){
+      activeGroup=d.group;catalog();$(`[data-group="${activeGroup}"]`).focus({preventScroll:true});
+    }
+    if(button.hash?.startsWith('#project-')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
+      e.preventDefault();
+      history.pushState({panel:true},'',button.hash);syncDetail();
+    }
+    if(id==='close-detail')closeDetail();
+    if(d.baseline){
+      $('#compare').innerHTML=compare(d.baseline);$(`[data-baseline="${d.baseline}"]`).focus({preventScroll:true});
+    }
+    if(d.copy)copyRef(d.copy);
+    if(d.filter||'reset' in d){
+      filter=d.filter||'all';expanded=false;
+      if('reset' in d){search='';$('#query').value='';$('#query').focus();}
+      listPapers();
+    }
+    if(id==='more-papers'){
+      expanded=!expanded;listPapers();
+      if(!expanded)$('#publications').scrollIntoView();
+      else $('#records article:nth-child(7)')?.scrollIntoView({block:'nearest'});
+    }
+  });
+  document.addEventListener('input',e=>{
+    if(e.target.id==='query'){search=e.target.value;listPapers();}
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      if(!$('#cv-versions').hidden)$('#cv-trigger').focus();
+      if($('#nav').classList.contains('open'))$('#menu').focus();
+      menu($('#menu'),false);menu($('#cv-trigger'),false);
+    }
+  });
+  document.addEventListener('focusin',e=>{
+    if(!e.target.closest('.cv'))menu($('#cv-trigger'),false);
+    if(!e.target.closest('.bar'))menu($('#menu'),false);
+  });
+  dialog.addEventListener('cancel',e=>{e.preventDefault();closeDetail();});
+  dialog.addEventListener('click',e=>{if(e.target===dialog)closeDetail();});
+  window.addEventListener('hashchange',syncDetail);
+  let ticking=false;
+  window.addEventListener('scroll',()=>{
+    if(!ticking)requestAnimationFrame(()=>{highlight();ticking=false;});
+    ticking=true;
+  },{passive:true});
+  render();syncDetail();
+  if(['#intro','#research','#publications','#experience','#education','#contact'].includes(location.hash))$(location.hash).scrollIntoView({behavior:'instant'});
+
 })();
+

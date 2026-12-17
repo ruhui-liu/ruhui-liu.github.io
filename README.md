@@ -1,31 +1,17 @@
-# Ruhui Liu · Academic website
+# Ruhui Liu · Memory Circuits & AI Hardware
 
-A bilingual, responsive academic homepage for GitHub Pages. Plain HTML, CSS, and JavaScript; no package installation, build process, or third-party runtime. No analytics, trackers, or contact-form backend.
+Bilingual academic portfolio hosted at [ruhui-liu.github.io](https://ruhui-liu.github.io/). Open `index.html` locally or serve this folder over HTTP. No dependencies, build step, hosted fonts or tracking scripts are required.
 
-## Content
+## Navigation
 
-- `data.js`: profile, 9 projects, 17 publication/presentation/manuscript records, and education.
-- `app.js`: English/Chinese copy, rendering, publication filtering and search.
-- `styles.css`: responsive layout and print styles.
-- `assets/`: portrait and website editions of both CVs. These editions omit phone numbers and referees' private contact details.
+- [English](https://ruhui-liu.github.io/?lang=en) and [中文](https://ruhui-liu.github.io/?lang=zh). The language toggle remembers the reader’s choice.
+- [ANCHOR](https://ruhui-liu.github.io/#project-anchor) includes an interactive baseline comparison for eight OPT and LLaMA models. The diagram is a conceptual illustration.
+- The full project catalog is grouped by research team. Individual projects support direct links using `#project-<id>`.
+- The publications section supports bilingual search, filtering, publisher links and copying references. Author lists follow the abbreviated CV entries. Published work, oral acceptances, posters, submitted work and manuscripts in preparation are marked separately.
 
-Published conference papers (8), journal papers (6), poster (1), and manuscripts (2) are distinguished. Planned submissions remain explicitly marked as planned. Unsubmitted ISSCC 2028 design details are not disclosed. Bibliographic English titles are retained in both language modes; Chinese translations are labelled as translations.
+## Updating the site
 
-## GitHub Pages
+Edit the bilingual entries in `data.js`, the layout and controls in `app.js`, the original schematic illustrations in `figures.js` and the responsive theme in `styles.css`. Increment asset versions in `index.html` and `data.js` when replacing cached files. GitHub Pages serves the root of the main branch.
 
-1. Create a repository named `<your-github-username>.github.io` (or use an existing project repository).
-2. Put these files at the repository root. Include `.nojekyll`.
-3. In **Settings → Pages**, select **Deploy from a branch → main → /(root)**, then Save.
-4. The personal site will be at `https://<your-github-username>.github.io/`. A project repository uses `https://<your-github-username>.github.io/<repository>/`.
+Use only public CV editions in `assets/`. Omit private contact details, referee information and manuscript files. Last content review on 17 December 2026.
 
-All local asset paths are relative, so both repository types are supported. There is no need to grant GitHub Actions additional permissions.
-
-## Updating
-
-Edit the profile's `github` value in `data.js` to add your GitHub profile link. Edit the bilingual text in `app.js` and structured content in `data.js`, then commit the changes. Update both CV PDFs when revising them. Do not upload your private CV, source documents, credentials, or referee contact information.
-
-For local preview, run `python -m http.server 4173 --bind 127.0.0.1` in this directory and visit `http://127.0.0.1:4173`.
-
-## Content provenance
-
-Prepared from the owner's Chinese and English CVs on November 1, 2026. Manuscript status is the owner's reported status on that date. Publication search links open title searches, not hosted copies of papers. No unpublished manuscript PDFs are distributed with this website.

@@ -1,4 +1,4 @@
-/* Public profile content. Edit this file to update the website. */
+/* Bilingual profile and research records */
 window.CV_DATA = {
   "profile": {
     "name": "Ruhui Liu",
@@ -6,11 +6,62 @@ window.CV_DATA = {
     "email": "liuruhui1996@gmail.com",
     "github": "https://github.com/ruhui-liu",
     "aminer": "https://www.aminer.cn/profile/638b6e6fcba47807f61b79d2",
-    "updated": "2026-11-01",
-    "cvEn": "assets/Ruhui_Liu_CV_English_Public.pdf?v=20261101",
-    "cvZh": "assets/Ruhui_Liu_CV_Chinese_Public.pdf?v=20261101"
+    "updated": "2026-12-17",
+    "cvEn": "assets/Ruhui_Liu_CV_English_Public.pdf?v=20261217",
+    "cvZh": "assets/Ruhui_Liu_CV_Chinese_Public.pdf?v=20261217"
   },
   "publications": [
+    {
+      "id": "A1",
+      "title": "BLIN-CiM: A Transposable SRAM Computation-in-Memory for Spiking Neural Networks with Bitline-Integrated Neurons and Winner-Triggered On-Chip Learning Support",
+      "titleZh": "BLIN-CiM：面向脉冲神经网络的可转置 SRAM 存内计算，集成位线神经元并支持胜者触发的片上学习",
+      "authors": "R. Liu, R. Zhang, Z. Zheng, N. Misawa, C. Matsui, and K. Takeuchi",
+      "venue": "IEEE International Symposium on Circuits and Systems (ISCAS)",
+      "short": "ISCAS",
+      "year": 2027,
+      "status": "accepted",
+      "category": "conference",
+      "project": "blin"
+    },
+    {
+      "id": "S1",
+      "title": "ANCHOR: A Digital CIM Accelerator Enabling Narrow-Width Computation via Heterogeneous Operand Representation for Low-Bit LLM Inference",
+      "titleZh": "ANCHOR：通过异构操作数表示实现窄位宽计算的低比特大语言模型数字存内计算加速器",
+      "authors": "R. Zhang, Y. Zhang, T. Mei, C. Pei, Y. Xiao, H. Yamauchi, and R. Liu",
+      "correspondingAuthor": true,
+      "venue": "ACM/IEEE Design Automation Conference (DAC)",
+      "short": "DAC",
+      "year": 2027,
+      "details": "",
+      "category": "submitted",
+      "status": "submitted",
+      "project": "anchor"
+    },
+    {
+      "id": "S2",
+      "title": "A 22 nm 1 Mb 3.3 fJ/SOP neuromorphic push-pull SRAM CiM macro with 7-level signed synapses, replica-trimmed charge and in-macro stochastic learning",
+      "titleZh": "支持七级有符号突触、电荷副本校准和宏内随机学习的 22 nm、1 Mb 推挽式神经形态 SRAM 存内计算宏",
+      "authors": "R. Liu, R. Zhang, Z. Zheng, T. Mei, A. Yamada, N. Misawa, C. Matsui, K. Nii, and K. Takeuchi",
+      "venue": "IEEE Symposium on VLSI Technology and Circuits",
+      "short": "VLSI",
+      "year": 2027,
+      "status": "submitted",
+      "category": "submitted",
+      "project": "blin"
+    },
+    {
+      "id": "M1",
+      "title": "A 22-nm FP8 SRAM Computation-in-Memory Macro With Exponent-Slot Scanning and Digital-Head/Analog-Tail Accumulation",
+      "titleZh": "采用指数槽扫描和数字高位、模拟低位累加的 22 nm FP8 SRAM 存内计算宏",
+      "authors": "R. Liu, Y. Zhang, R. Zhang, Z. Zheng, N. Misawa, C. Matsui, and K. Takeuchi",
+      "venue": "IEEE Transactions on Circuits and Systems II: Express Briefs",
+      "short": "TCAS-II",
+      "year": null,
+      "status": "preparing",
+      "category": "submitted",
+      "correspondingAuthor": true,
+      "project": "hybrid"
+    },
     {
       "id": "C1",
       "title": "Hybrid-Domain SRAM Computation-in-Memory Architecture for Mixed-Precision FP/INT Operations",
@@ -21,7 +72,8 @@ window.CV_DATA = {
       "year": 2025,
       "details": "September 17, 2025.",
       "category": "conference",
-      "status": "published"
+      "status": "published",
+      "url": "https://doi.org/10.7567/SSDM.2025.F-4-02"
     },
     {
       "id": "C2",
@@ -33,7 +85,8 @@ window.CV_DATA = {
       "year": 2025,
       "details": "September 17, 2025.",
       "category": "conference",
-      "status": "published"
+      "status": "published",
+      "url": "https://doi.org/10.7567/SSDM.2025.F-4-03"
     },
     {
       "id": "C3",
@@ -48,78 +101,6 @@ window.CV_DATA = {
       "status": "poster"
     },
     {
-      "id": "C4",
-      "title": "A 6.54-to-26.03 TOPS/W Computing-In-Memory RNN Processor using Input Similarity Optimization and Attention-based Context-breaking with Output Speculation",
-      "titleZh": "利用输入相似性优化、注意力上下文截断与输出推测的存内计算 RNN 处理器：6.54–26.03 TOPS/W",
-      "authors": "R. Guo, H. Li, R. Liu, ..., S. Yin",
-      "venue": "Symposium on VLSI Circuits",
-      "short": "VLSI",
-      "year": 2021,
-      "details": "2021, pp. 1–2.",
-      "category": "conference",
-      "status": "published"
-    },
-    {
-      "id": "C5",
-      "title": "16.3 A 28nm 384kb 6T-SRAM Computation-in-Memory Macro with 8b Precision for AI Edge Chips",
-      "titleZh": "16.3 面向边缘人工智能芯片的 28nm、384kb、8bit 精度 6T SRAM 存内计算宏单元",
-      "authors": "J.-W. Su*, Y.-C. Chou*, R. Liu, ..., M.-F. Chang",
-      "venue": "IEEE International Solid-State Circuits Conference (ISSCC)",
-      "short": "ISSCC",
-      "year": 2021,
-      "details": "2021, pp. 250–252.",
-      "category": "conference",
-      "status": "published"
-    },
-    {
-      "id": "C6",
-      "title": "A Two-way SRAM Array based Accelerator for Deep Neural Network On-chip Training",
-      "titleZh": "基于双向 SRAM 阵列的深度神经网络片上训练加速器",
-      "authors": "H. Jiang, ..., R. Liu, ..., M.-F. Chang, and S. Yu",
-      "venue": "57th ACM/IEEE Design Automation Conference (DAC)",
-      "short": "DAC",
-      "year": 2020,
-      "details": "2020, pp. 1–6.",
-      "category": "conference",
-      "status": "published"
-    },
-    {
-      "id": "C7",
-      "title": "14.3 A 65nm Computing-in-Memory-Based CNN Processor with 2.9-to-35.8TOPS/W System Energy Efficiency Using Dynamic-Sparsity Performance-Scaling Architecture and Energy-Efficient Inter/Intra-Macro Data Reuse",
-      "titleZh": "14.3 采用动态稀疏性能缩放与高能效宏内/宏间数据复用的 65nm 存内计算 CNN 处理器：系统能效 2.9–35.8 TOPS/W",
-      "authors": "J. Yue, ..., R. Liu, M.-F. Chang, X. Li, H. Yang, and Y. Liu",
-      "venue": "IEEE International Solid-State Circuits Conference (ISSCC)",
-      "short": "ISSCC",
-      "year": 2020,
-      "details": "2020, pp. 234–236.",
-      "category": "conference",
-      "status": "published"
-    },
-    {
-      "id": "C8",
-      "title": "15.5 A 28nm 64Kb 6T SRAM Computing-in-Memory Macro with 8b MAC Operation for AI Edge Chips",
-      "titleZh": "15.5 面向边缘人工智能芯片、支持 8bit 乘加运算的 28nm、64Kb、6T SRAM 存内计算宏单元",
-      "authors": "X. Si, ..., R. Liu, ..., M.-F. Chang",
-      "venue": "IEEE International Solid-State Circuits Conference (ISSCC)",
-      "short": "ISSCC",
-      "year": 2020,
-      "details": "2020, pp. 246–248.",
-      "category": "conference",
-      "status": "published"
-    },
-    {
-      "id": "C9",
-      "title": "15.2 A 28nm 64Kb Inference-Training Two-Way Transpose Multibit 6T SRAM Compute-in-Memory Macro for AI Edge Chips",
-      "titleZh": "15.2 面向边缘人工智能芯片推理与训练的 28nm、64Kb 双向转置多比特 6T SRAM 存内计算宏单元",
-      "authors": "J.-W. Su, ..., R. Liu, ..., M.-F. Chang",
-      "venue": "IEEE International Solid-State Circuits Conference (ISSCC)",
-      "short": "ISSCC",
-      "year": 2020,
-      "details": "2020, pp. 240–242.",
-      "category": "conference",
-      "status": "published"
-    },
-    {
       "id": "J1",
       "title": "Dual integration design of approximate random weight generator and computation-in-memory for event-based neuromorphic computing",
       "titleZh": "面向事件驱动神经形态计算的近似随机权重生成器与存内计算双重集成设计",
@@ -129,7 +110,8 @@ window.CV_DATA = {
       "year": 2024,
       "details": "vol. 63, Art. no. 03SP83, March 11, 2024.",
       "category": "journal",
-      "status": "published"
+      "status": "published",
+      "url": "https://doi.org/10.35848/1347-4065/ad2415"
     },
     {
       "id": "J2",
@@ -141,7 +123,8 @@ window.CV_DATA = {
       "year": 2023,
       "details": "vol. 58, no. 3, pp. 877–892, March 2023.",
       "category": "journal",
-      "status": "published"
+      "status": "published",
+      "url": "https://ieeexplore.ieee.org/document/9896828"
     },
     {
       "id": "J3",
@@ -153,7 +136,8 @@ window.CV_DATA = {
       "year": 2022,
       "details": "vol. 57, no. 8, pp. 2560–2573, Aug. 2022.",
       "category": "journal",
-      "status": "published"
+      "status": "published",
+      "url": "https://ieeexplore.ieee.org/document/9714739"
     },
     {
       "id": "J4",
@@ -165,7 +149,35 @@ window.CV_DATA = {
       "year": 2022,
       "details": "vol. 57, no. 2, pp. 609–624, Feb. 2022.",
       "category": "journal",
-      "status": "published"
+      "status": "published",
+      "url": "https://ieeexplore.ieee.org/document/9535152"
+    },
+    {
+      "id": "C4",
+      "title": "A 6.54-to-26.03 TOPS/W Computing-In-Memory RNN Processor using Input Similarity Optimization and Attention-based Context-breaking with Output Speculation",
+      "titleZh": "利用输入相似性优化、注意力上下文截断与输出推测的存内计算 RNN 处理器：6.54–26.03 TOPS/W",
+      "authors": "R. Guo, H. Li, R. Liu, ..., S. Yin",
+      "venue": "Symposium on VLSI Circuits",
+      "short": "VLSI",
+      "year": 2021,
+      "details": "2021, pp. 1–2.",
+      "category": "conference",
+      "status": "published",
+      "url": "https://ieeexplore.ieee.org/document/9492492"
+    },
+    {
+      "id": "C5",
+      "title": "16.3 A 28nm 384kb 6T-SRAM Computation-in-Memory Macro with 8b Precision for AI Edge Chips",
+      "titleZh": "16.3 面向边缘人工智能芯片的 28nm、384kb、8bit 精度 6T SRAM 存内计算宏单元",
+      "authors": "J.-W. Su*, Y.-C. Chou*, R. Liu, ..., M.-F. Chang",
+      "venue": "IEEE International Solid-State Circuits Conference (ISSCC)",
+      "short": "ISSCC",
+      "year": 2021,
+      "details": "2021, pp. 250–252.",
+      "category": "conference",
+      "status": "published",
+      "url": "https://ieeexplore.ieee.org/document/9365984",
+      "equal": true
     },
     {
       "id": "J5",
@@ -177,7 +189,60 @@ window.CV_DATA = {
       "year": 2021,
       "details": "vol. 56, no. 9, pp. 2817–2831, Sept. 2021.",
       "category": "journal",
-      "status": "published"
+      "status": "published",
+      "url": "https://ieeexplore.ieee.org/document/9416993"
+    },
+    {
+      "id": "C6",
+      "title": "A Two-way SRAM Array based Accelerator for Deep Neural Network On-chip Training",
+      "titleZh": "基于双向 SRAM 阵列的深度神经网络片上训练加速器",
+      "authors": "H. Jiang, ..., R. Liu, ..., M.-F. Chang, and S. Yu",
+      "venue": "57th ACM/IEEE Design Automation Conference (DAC)",
+      "short": "DAC",
+      "year": 2020,
+      "details": "2020, pp. 1–6.",
+      "category": "conference",
+      "status": "published",
+      "url": "https://ieeexplore.ieee.org/document/9218524"
+    },
+    {
+      "id": "C7",
+      "title": "14.3 A 65nm Computing-in-Memory-Based CNN Processor with 2.9-to-35.8TOPS/W System Energy Efficiency Using Dynamic-Sparsity Performance-Scaling Architecture and Energy-Efficient Inter/Intra-Macro Data Reuse",
+      "titleZh": "14.3 采用动态稀疏性能缩放与高能效宏内/宏间数据复用的 65nm 存内计算 CNN 处理器：系统能效 2.9–35.8 TOPS/W",
+      "authors": "J. Yue, ..., R. Liu, M.-F. Chang, X. Li, H. Yang, and Y. Liu",
+      "venue": "IEEE International Solid-State Circuits Conference (ISSCC)",
+      "short": "ISSCC",
+      "year": 2020,
+      "details": "2020, pp. 234–236.",
+      "category": "conference",
+      "status": "published",
+      "url": "https://ieeexplore.ieee.org/document/9062958"
+    },
+    {
+      "id": "C8",
+      "title": "15.5 A 28nm 64Kb 6T SRAM Computing-in-Memory Macro with 8b MAC Operation for AI Edge Chips",
+      "titleZh": "15.5 面向边缘人工智能芯片、支持 8bit 乘加运算的 28nm、64Kb、6T SRAM 存内计算宏单元",
+      "authors": "X. Si, ..., R. Liu, ..., M.-F. Chang",
+      "venue": "IEEE International Solid-State Circuits Conference (ISSCC)",
+      "short": "ISSCC",
+      "year": 2020,
+      "details": "2020, pp. 246–248.",
+      "category": "conference",
+      "status": "published",
+      "url": "https://ieeexplore.ieee.org/document/9062995"
+    },
+    {
+      "id": "C9",
+      "title": "15.2 A 28nm 64Kb Inference-Training Two-Way Transpose Multibit 6T SRAM Compute-in-Memory Macro for AI Edge Chips",
+      "titleZh": "15.2 面向边缘人工智能芯片推理与训练的 28nm、64Kb 双向转置多比特 6T SRAM 存内计算宏单元",
+      "authors": "J.-W. Su, ..., R. Liu, ..., M.-F. Chang",
+      "venue": "IEEE International Solid-State Circuits Conference (ISSCC)",
+      "short": "ISSCC",
+      "year": 2020,
+      "details": "2020, pp. 240–242.",
+      "category": "conference",
+      "status": "published",
+      "url": "https://ieeexplore.ieee.org/document/9062949"
     },
     {
       "id": "J6",
@@ -189,150 +254,175 @@ window.CV_DATA = {
       "year": 2020,
       "details": "vol. 55, no. 10, pp. 2790–2801, Oct. 2020.",
       "category": "journal",
-      "status": "published"
-    },
-    {
-      "id": "S1",
-      "title": "ANCHOR: Anchor–Residual Activation Decomposition for Narrow-Width Digital CIM Inference of Low-Bit LLMs",
-      "titleZh": "ANCHOR：面向低比特大语言模型窄位宽数字存内计算推理的锚点—残差激活分解",
-      "authors": "R. Zhang, Y. Zhang, T. Mei, C. Pei, Y. Xiao, H. Yamauchi, and R. Liu",
-      "correspondingAuthor": true,
-      "venue": "ACM/IEEE Design Automation Conference (DAC)",
-      "short": "DAC",
-      "year": 2027,
-      "details": "",
-      "category": "submitted",
-      "status": "submitted"
-    },
-    {
-      "id": "S2",
-      "title": "TWIN-CiM: A Transposable SRAM Computation-in-Memory for Spiking Neural Networks with Bitline-Integrated Neurons and Winner-Triggered On-Chip Learning Support",
-      "titleZh": "TWIN-CiM：采用位线集成神经元、支持赢家触发片上学习的可转置 SRAM 存内计算架构",
-      "authors": "R. Liu, R. Zhang, Z. Zheng, N. Misawa, C. Matsui, and K. Takeuchi",
-      "venue": "IEEE International Symposium on Circuits and Systems (ISCAS)",
-      "short": "ISCAS",
-      "year": 2027,
-      "details": "",
-      "category": "submitted",
-      "status": "submitted"
+      "status": "published",
+      "url": "https://ieeexplore.ieee.org/document/9140004"
     }
   ],
   "projects": [
     {
-      "title": {
-        "en": "ANCHOR: Anchor–Residual Decomposition for Digital CIM Acceleration",
-        "zh": "ANCHOR：锚点—残差激活分解与数字存内计算加速"
+      "id": "edram",
+      "group": "memarc",
+      "date": {
+        "en": "Nov 2026 – Present",
+        "zh": "2026.11 – 至今"
       },
+      "title": {
+        "en": "Gain-cell eDRAM for edge LLMs",
+        "zh": "面向边缘大模型的增益单元 eDRAM"
+      },
+      "items": {
+        "en": [
+          "I design a 28-nm gain-cell eDRAM macro for the key–value cache in edge language models. The macro stores the high and low bits separately so older pages can release their low bits and reduce refresh traffic.",
+          "Attention operates directly on bit planes. At 25 °C in the typical process corner, estimated retention power is 0.53 pW/bit, compared with 7.4 pW/bit for gated INT4 SRAM in the same process.",
+          "Planned submissions cover the macro design (ICCAD 2027) and its use in LLM inference (MICRO 2027)."
+        ],
+        "zh": [
+          "面向边缘大模型的键值缓存，设计 28 nm 增益单元 eDRAM 宏。将缓存的高位和低位分区存储，对较早写入的缓存页释放低位，减少刷新操作。",
+          "在宏内直接按位平面计算注意力。典型工艺角、25 °C 条件下，预计保持功耗为 0.53 pW/bit，同工艺门控 INT4 SRAM 的基线为 7.4 pW/bit。",
+          "宏单元设计与大模型推理优化分别计划投稿至 ICCAD 2027 和 MICRO 2027。"
+        ]
+      },
+      "papers": [],
+      "label": "GC-eDRAM",
+      "caption": {
+        "en": "Reducing the cost of keeping a key–value cache on chip.",
+        "zh": "降低片上大模型键值缓存的保持功耗。"
+      }
+    },
+    {
+      "id": "state",
+      "group": "memarc",
+      "date": {
+        "en": "Nov 2026 – Present",
+        "zh": "2026.11 – 至今"
+      },
+      "title": {
+        "en": "State caching for linear attention",
+        "zh": "线性注意力大模型的状态缓存与近存计算"
+      },
+      "items": {
+        "en": [
+          "I lead research on caching recurrent state per attention head so a model can roll back speculative decoding and retrieve earlier context without retraining. We plan to submit this work to ICML 2027.",
+          "I also lead the design of an HBM bit-plane layout and near-memory state updates for large-batch decoding. We model state update costs across five LLM families for a planned MICRO 2027 submission."
+        ],
+        "zh": [
+          "牵头研究按注意力头分别缓存递推状态的方法，在无需重新训练模型的前提下，支持投机解码回退和长上下文历史信息检索。计划投稿至 ICML 2027。",
+          "主导 HBM 位平面布局与近存状态更新架构设计，通过仿真评估五类大模型在大批量解码时的状态更新开销。计划投稿至 MICRO 2027。"
+        ]
+      },
+      "papers": []
+    },
+    {
+      "id": "compiler",
+      "group": "memarc",
       "date": {
         "en": "Jun 2025 – Present",
         "zh": "2025.06 – 至今"
       },
+      "title": {
+        "en": "Analog CIM compiler and reusable IP",
+        "zh": "模拟存内计算编译器与可复用 IP"
+      },
       "items": {
         "en": [
-          "Lead the algorithm–architecture co-design of ANCHOR for narrow-width digital CIM inference of low-bit LLMs.",
-          "Combine variance-aware smoothing and alignment-aware quantization with heterogeneous anchor/residual CIM datapaths, bounding aligned residual operands to 4–10 bits.",
-          "28-nm gate-level characterization and system modeling across six LLMs show geometric-mean 2.25× speedup and 1.56× energy efficiency over OutlierCIM. Submitted to DAC 2027 as corresponding author."
+          "I lead development of an analog compute-in-memory compiler for LLM accelerators with Prof. Meng-Fan Chang at National Tsing Hua University. We have packaged the macro as reusable IP.",
+          "Tape-out is planned for 2027. We plan to submit the compiler methodology to ICCAD and the silicon results to ISSCC 2029."
         ],
         "zh": [
-          "主导 ANCHOR 算法与异构数字 CIM 架构协同设计，带领团队开展面向低比特 LLM 推理的研究。",
-          "结合锚点—残差激活分解、方差感知平滑及对齐感知量化，将对齐后的残差操作数约束为 4–10 bit，采用移位加法锚点路径与稠密残差路径执行计算。",
-          "基于 28-nm 门级表征与系统建模，在六个 LLM 上相对 OutlierCIM 实现几何平均 2.25 倍加速和 1.56 倍能效；以通讯作者身份投稿至 DAC 2027。"
+          "与国立清华大学张孟凡教授合作，主导面向大模型加速器的模拟存内计算编译器开发，已将宏单元封装为可复用 IP。",
+          "计划于 2027 年内流片，编译器设计方法拟投稿至 ICCAD，芯片验证成果拟投稿至 ISSCC 2029。"
         ]
       },
-      "role": {
-        "en": "Principal Investigator (PI) and Project Initiator",
-        "zh": "项目发起人及团队负责人（PI）"
-      },
-      "summary": {
-        "en": [
-          "Lead algorithm–architecture co-design for low-bit LLM inference using anchor–residual activation decomposition, variance-aware smoothing, alignment-aware quantization, and heterogeneous digital CIM datapaths.",
-          "28-nm gate-level characterization and system modeling across six LLMs: geometric-mean 2.25× speedup and 1.56× energy efficiency over OutlierCIM. Submitted to DAC 2027; corresponding author."
-        ],
-        "zh": [
-          "主导面向低比特 LLM 推理的算法与异构数字 CIM 架构协同设计，结合锚点—残差激活分解、方差感知平滑与对齐感知量化。",
-          "基于 28-nm 门级表征与系统建模，在六个 LLM 上相对 OutlierCIM 实现几何平均 2.25 倍加速和 1.56 倍能效；以通讯作者身份投稿至 DAC 2027。"
-        ]
-      }
+      "papers": []
     },
     {
-      "title": {
-        "en": "CIM Compiler and IP Development for LLM Acceleration",
-        "zh": "面向大语言模型的高效 CIM Compiler 与 IP 开发"
-      },
+      "id": "anchor",
+      "group": "memarc",
       "date": {
-        "en": "Jun 2025 – Present",
-        "zh": "2025.06 – 至今"
+        "en": "Jun 2025 – Nov 2026",
+        "zh": "2025.06 – 2026.11"
+      },
+      "title": {
+        "en": "ANCHOR for low-bit LLM inference",
+        "zh": "面向低比特大模型推理的 ANCHOR 加速器"
       },
       "items": {
         "en": [
-          "Lead efficient CIM compiler development for LLM workloads, directing architecture and circuit design and verification while mentoring Ph.D. students.",
-          "Completed the development of reusable CIM IP for integration into LLM accelerators.",
-          "Ongoing project; tape-out planned for January 2027. Planned submission to ISSCC 2028; not yet submitted."
+          "A few large activations can widen an entire computation. I led the algorithm and hardware co-design of ANCHOR, a digital compute-in-memory accelerator that separates dynamic range from precision.",
+          "A power-of-two anchor carries the range and a residual preserves fine variations. A shift-and-add unit processes anchors. A shared 4-bit datapath handles each residual in one or two passes.",
+          "We evaluated FP4 linear layers across eight OPT and LLaMA models using cycle-level simulation calibrated with 28-nm post-layout macro data. I am the corresponding author on the DAC 2027 submission."
         ],
         "zh": [
-          "主导面向 LLM 加速的高效 CIM Compiler 开发，带领团队并指导博士生开展架构、电路设计及验证。",
-          "已完成 CIM 设计的 IP 化，支持面向 LLM 加速器的设计复用与系统集成。",
-          "项目进行中，计划于 2027 年 1 月流片，并计划投稿至 ISSCC 2028（尚未投稿）。"
+          "少量极端激活值会迫使整组运算使用更宽的操作数。我主导 ANCHOR 的算法与硬件协同设计，在数字存内计算中将动态范围与精度分开表示。",
+          "将激活值分解为锚点和残差。锚点用 2 的幂编码，由移位加法电路处理。残差保留精细变化，通过统一的 4 位数据通路分一至两轮计算。",
+          "基于 28 nm 存内计算宏的版图后仿真数据，建立周期级模型，评估八个 OPT 和 LLaMA 模型的 FP4 线性层。论文已投稿至 DAC 2027，我担任通讯作者。"
         ]
       },
-      "role": {
-        "en": "Principal Investigator (PI) and Project Initiator",
-        "zh": "项目发起人及团队负责人（PI）"
-      },
-      "summary": {
-        "en": [
-          "Lead efficient CIM compiler development for LLM acceleration, directing architecture and circuit design and verification, leading the team, and mentoring Ph.D. students. Completed reusable CIM IP development for accelerator integration.",
-          "In progress. Tape-out planned for January 2027; ISSCC 2028 submission planned, not yet submitted."
-        ],
-        "zh": [
-          "主导面向 LLM 加速的高效 CIM Compiler 开发，带领团队并指导博士生开展架构、电路设计及验证；已完成 CIM 设计的 IP 化，支持加速器集成与设计复用。",
-          "项目进行中；计划于 2027 年 1 月流片，计划投稿 ISSCC 2028，尚未投稿。"
-        ]
+      "papers": [
+        "S1"
+      ],
+      "label": "ANCHOR",
+      "caption": {
+        "en": "Narrow-width digital compute-in-memory for low-bit LLM inference.",
+        "zh": "以窄位宽数字存内计算加速低比特大模型推理。"
       }
     },
     {
-      "title": {
-        "en": "TWIN-CiM: SRAM CIM for SNN Inference and Learning — TSMC 22-nm CMOS JDP",
-        "zh": "TWIN-CiM：SNN 存内计算宏单元 — TSMC 22-nm CMOS JDP"
-      },
+      "id": "blin",
+      "group": "utokyo",
       "date": {
         "en": "Aug 2025 – Present",
         "zh": "2025.08 – 至今"
       },
+      "title": {
+        "en": "BLIN-CiM and push-pull SRAM",
+        "zh": "BLIN-CiM 与推挽式 SRAM 存内计算"
+      },
       "items": {
         "en": [
-          "Lead the architecture and circuit design of TWIN-CiM, integrating 16T transposable synapses, bitline-integrated neurons, and winner-triggered learning support.",
-          "Supports 512×512 synapses, 2-/4-bit weights, and IF/LIF neurons. Winner-triggered 4-bit updates take 4+4 rather than 1024 array-access cycles; the learning rule is computed off-chip. Macro area is 0.543 mm^2; post-layout inference energy is 0.66/0.95 fJ/SOP (2-/4-bit).",
-          "First-author manuscript submitted to ISCAS 2027."
+          "I led the design of a 1-Mb SRAM macro for spiking neural networks in the TSMC 22-nm joint development program. The BLIN-CiM concept updates 512 four-bit weights in a winning column in eight array cycles, down from 1,024. The paper was accepted for oral presentation at ISCAS 2027.",
+          "The full design combines 512 × 512 push-pull synapses, seven signed weight levels and in-memory stochastic updates. Preliminary results on DVS Gesture show 93.8% accuracy and 3.27 fJ/SOP across the two classifier macros. The full design was submitted to VLSI 2027."
         ],
         "zh": [
-          "主导 TWIN-CiM 的架构与电路设计，集成 16T 可转置突触单元、位线集成神经元及赢家触发学习机制。",
-          "支持 512×512 突触、2-/4-bit 权重及 IF/LIF 神经元；赢家神经元的 4-bit 权重更新由 1024 个阵列访问周期缩短至 4+4 个周期，学习规则由片外计算。宏单元面积为 0.543 mm^2，后仿真推理能耗为 0.66/0.95 fJ/SOP（2-/4-bit）。",
-          "第一作者论文已投稿至 ISCAS 2027。"
+          "作为台积电 22 nm 联合开发项目负责人，主导面向脉冲神经网络的 1 Mb SRAM 存内计算宏设计。早期方案 BLIN-CiM 将获胜列 512 个 4 位权重的更新周期从 1,024 个缩短至 8 个，论文获 ISCAS 2027 口头报告录用。",
+          "完整设计集成 512 × 512 个推挽式突触，支持七级有符号权重和宏内随机更新。DVS Gesture 初步结果为 93.8% 分类准确率，两个分类宏的平均能耗为 3.27 fJ/SOP。完整设计论文已投稿至 VLSI 2027。"
         ]
+      },
+      "papers": [
+        "A1",
+        "S2"
+      ],
+      "label": "BLIN-CiM",
+      "caption": {
+        "en": "Bitline-integrated neurons and on-chip learning for spiking networks.",
+        "zh": "面向脉冲神经网络的位线集成神经元与片上学习。"
       }
     },
     {
-      "title": {
-        "en": "Hybrid-Domain FP/INT SRAM CIM Macro — ROHM 180-nm CMOS",
-        "zh": "混合域 FP/INT SRAM CIM 宏单元 — ROHM 180-nm CMOS"
-      },
+      "id": "hybrid",
+      "group": "utokyo",
       "date": {
-        "en": "Mar 2024 – Jun 2025",
-        "zh": "2024.03 – 2025.06"
+        "en": "Mar 2024 – Present",
+        "zh": "2024.03 – 至今"
+      },
+      "title": {
+        "en": "Hybrid-domain FP/INT SRAM CIM",
+        "zh": "混合域 FP/INT SRAM 存内计算"
       },
       "items": {
         "en": [
-          "Developed a hybrid-domain SRAM CIM architecture with shared FP/INT computing units, reconfigurable exponent handling, and adaptive weight mapping.",
-          "The fabricated 16-kb, 128-channel macro supports mixed-precision FP/INT computation and achieves up to 2.06× higher area efficiency than prior FP-CIM designs after normalization for technology node and channel count.",
-          "First-author paper presented at SSDM 2025."
+          "From March 2024 to June 2025, I designed, taped out and validated a 16-kb, 128-channel mixed-precision macro in ROHM 180-nm CMOS. After normalization for process node and channel count, it reached up to 2.06× the area efficiency of prior FP-CIM designs. The first-author paper appeared at SSDM 2025.",
+          "The follow-up 22-nm, 512-Kib design keeps FP8 weights in their original format. It combines digital and charge-domain accumulation with estimated energy efficiency of 11.8–12.7 TFLOPS/W for dense inputs. A manuscript is in preparation for TCAS-II."
         ],
         "zh": [
-          "开发混合域 SRAM CIM 架构，采用共享 FP/INT 计算单元、可重构指数处理和自适应权重映射。",
-          "已流片的 16-kb、128 通道宏单元支持混合精度 FP/INT 运算；经工艺节点和通道数量归一化后，面积效率最高为既有 FP-CIM 设计的 2.06×。",
-          "第一作者论文发表于 SSDM 2025。"
+          "2024 年 3 月至 2025 年 6 月，完成 ROHM 180 nm、16 kb、128 通道混合精度宏的设计、流片和验证。按工艺节点和通道数归一化后，面积效率最高为已有浮点存内计算设计的 2.06 倍。第一作者论文发表于 SSDM 2025。",
+          "后续 22 nm、512 Kib 设计保留 FP8 权重的原始编码，结合数字域和电荷域累加。稠密输入下预计能效为 11.8–12.7 TFLOPS/W，论文拟投稿至 TCAS-II。"
         ]
-      }
+      },
+      "papers": [
+        "C1",
+        "M1"
+      ]
     },
     {
       "title": {
@@ -350,7 +440,13 @@ window.CV_DATA = {
         "zh": [
           "参与面向神经形态计算的近似随机权重生成器设计，合作论文发表于 Japanese Journal of Applied Physics（JJAP），并于 Cool Chips 27（2024 年）进行海报展示。"
         ]
-      }
+      },
+      "id": "random",
+      "group": "utokyo",
+      "papers": [
+        "J1",
+        "C3"
+      ]
     },
     {
       "title": {
@@ -372,29 +468,13 @@ window.CV_DATA = {
           "384-kb 宏单元支持面向边缘人工智能应用的 8-bit 精度运算，采用面积高效、低功耗读出电路。",
           "以第三作者身份发表于 ISSCC 2021。"
         ]
-      }
-    },
-    {
-      "title": {
-        "en": "64-kb SRAM CIM Macros — TSMC 28-nm JDP",
-        "zh": "64-kb SRAM CIM 宏单元 — TSMC 28-nm JDP"
       },
-      "date": {
-        "en": "Sep 2018 – Sep 2019",
-        "zh": "2018.09 – 2019.09"
-      },
-      "items": {
-        "en": [
-          "Contributed to peripheral circuit design, simulation, and layout for two SRAM CIM macros.",
-          "Two 64-kb macros with distinct architectures, including a two-way transpose design supporting inference and training.",
-          "Co-authored two ISSCC 2020 papers and a DAC 2020 paper in collaboration with Georgia Tech."
-        ],
-        "zh": [
-          "参与两个 SRAM CIM 宏单元的外围电路设计、仿真及版图实现。",
-          "完成两种不同架构的 64-kb 宏单元，其中双向转置设计支持推理与训练。",
-          "合作发表两篇 ISSCC 2020 论文，以及与佐治亚理工学院合作的一篇 DAC 2020 论文。"
-        ]
-      }
+      "id": "readout",
+      "group": "nthu",
+      "papers": [
+        "C5",
+        "J2"
+      ]
     },
     {
       "title": {
@@ -416,7 +496,41 @@ window.CV_DATA = {
           "与北京清华大学合作开发处理器，能效为 6.54–26.03 TOPS/W。",
           "以第三作者身份发表于 Symposium on VLSI Circuits 2021。"
         ]
-      }
+      },
+      "id": "rnn",
+      "group": "nthu",
+      "papers": [
+        "C4"
+      ]
+    },
+    {
+      "title": {
+        "en": "64-kb SRAM CIM Macros — TSMC 28-nm JDP",
+        "zh": "64-kb SRAM CIM 宏单元 — TSMC 28-nm JDP"
+      },
+      "date": {
+        "en": "Sep 2018 – Sep 2019",
+        "zh": "2018.09 – 2019.09"
+      },
+      "items": {
+        "en": [
+          "Contributed to peripheral circuit design, simulation, and layout for two SRAM CIM macros.",
+          "Two 64-kb macros with distinct architectures, including a two-way transpose design supporting inference and training.",
+          "Co-authored two ISSCC 2020 papers and a DAC 2020 paper in collaboration with Georgia Tech."
+        ],
+        "zh": [
+          "参与两个 SRAM CIM 宏单元的外围电路设计、仿真及版图实现。",
+          "完成两种不同架构的 64-kb 宏单元，其中双向转置设计支持推理与训练。",
+          "合作发表两篇 ISSCC 2020 论文，以及与佐治亚理工学院合作的一篇 DAC 2020 论文。"
+        ]
+      },
+      "id": "transpose",
+      "group": "nthu",
+      "papers": [
+        "C6",
+        "C8",
+        "C9"
+      ]
     },
     {
       "title": {
@@ -438,7 +552,12 @@ window.CV_DATA = {
           "与北京清华大学合作开发处理器，采用动态稀疏性缩放和数据复用，实现 2.9–35.8 TOPS/W 的系统能效。",
           "合作论文发表于 ISSCC 2020。"
         ]
-      }
+      },
+      "id": "cnn",
+      "group": "nthu",
+      "papers": [
+        "C7"
+      ]
     }
   ],
   "education": [

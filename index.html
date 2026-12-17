@@ -3,40 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8f5">
-  <meta name="description" content="Ruhui Liu — Ph.D. student at the University of Tokyo. Research in memory circuits, compute-in-memory, and AI hardware.">
-  <meta property="og:title" content="Ruhui Liu | Memory Circuits & AI Hardware">
-  <meta property="og:description" content="Ph.D. student at the University of Tokyo. Memory circuits, compute-in-memory, LLM acceleration, and neuromorphic hardware.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ruhui-liu.github.io/">
-  <meta property="og:image" content="https://ruhui-liu.github.io/assets/portrait.jpg">
+  <title>Ruhui Liu · Memory Circuits &amp; AI Hardware</title>
+  <meta name="description" content="Ruhui Liu, Ph.D. student at the University of Tokyo and founder of MEMARC. Memory circuit design, compute-in-memory, LLM inference and neuromorphic hardware.">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://ruhui-liu.github.io/">
-  <title>Ruhui Liu | Memory Circuits & AI Hardware</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261015-2">
-  <script src="data.js?v=20261101-2" defer></script>
-  <script src="app.js?v=20261101" defer></script>
+  <meta property="og:title" content="Ruhui Liu · Memory Circuits &amp; AI Hardware">
+  <meta property="og:description" content="Research projects, publications and experience at the University of Tokyo and MEMARC.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://ruhui-liu.github.io/assets/portrait.jpg">
+  <meta property="og:url" content="https://ruhui-liu.github.io/">
+  <link rel="icon" href="assets/favicon.svg?v=20261217" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=20261217a">
+  <script defer src="data.js?v=20261217a"></script>
+  <script defer src="figures.js?v=20261217a"></script>
+  <script defer src="app.js?v=20261217a"></script>
 </head>
-<body>
-  <a href="#main" class="skip-link">Skip to content / 跳至正文</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="#home" aria-label="Ruhui Liu, home"><span class="monogram">RL<span></span></span><span>Ruhui Liu</span></a>
-      <nav aria-label="Main navigation" id="navigation"></nav>
-      <div class="language-control" role="group" aria-label="Language / 语言">
-        <button type="button" data-language="en" aria-pressed="true">EN</button><span>/</span><button type="button" data-language="zh" aria-pressed="false">中文</button>
-      </div>
-    </div>
-  </header>
+<body id="home">
+  <a class="skip" href="#main">Skip to content / 跳至正文</a>
+  <header id="header"></header>
   <main id="main">
-    <section class="hero section-width" id="home" aria-labelledby="hero-title"></section>
-    <section class="section-width section-block" id="research" aria-labelledby="research-title"></section>
-    <section class="section-width section-block" id="publications" aria-labelledby="publications-title"></section>
-    <section class="section-width section-block" id="experience" aria-labelledby="experience-title"></section>
-    <section class="section-width section-block" id="education" aria-labelledby="education-title"></section>
-    <section class="section-width section-block" id="contact" aria-labelledby="contact-title"></section>
+    <section class="wrap intro" id="intro" aria-labelledby="name">
+      <div><h1 id="name">Ruhui Liu 刘汝晖</h1>
+        <p>Ph.D. Student at The University of Tokyo · Founder and PI of MEMARC</p>
+        <p>I design memory circuits and compute-in-memory accelerators for efficient AI inference.</p>
+        <a href="assets/Ruhui_Liu_CV_English_Public.pdf">English CV</a> · <a href="assets/Ruhui_Liu_CV_Chinese_Public.pdf">中文简历</a> · <a href="mailto:liuruhui1996@gmail.com">Email</a>
+      </div>
+    </section>
+    <section class="wrap section" id="research" aria-labelledby="research-title"></section>
+    <section class="wrap section" id="publications" aria-labelledby="publications-title"></section>
+    <section class="wrap section" id="experience" aria-labelledby="experience-title"></section>
+    <section class="wrap section" id="education" aria-labelledby="education-title"></section>
   </main>
-  <footer class="section-width" id="footer"></footer>
-  <noscript><div class="noscript">This page uses JavaScript to display its bilingual content. Please enable JavaScript or contact <a href="mailto:liuruhui1996@gmail.com">Ruhui Liu by email</a>.</div></noscript>
+  <footer id="contact"></footer>
+  <dialog id="detail" aria-labelledby="dialog-title"></dialog>
+  <div role="status" id="toast"></div>
 </body>
 </html>
