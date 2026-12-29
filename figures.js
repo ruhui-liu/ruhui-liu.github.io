@@ -1,142 +1,87 @@
 'use strict';
-(function illustrations(){
+// Original, conceptual top view of a planar compute-in-memory die.
 
-  // Original, schematic illustrations. The layers are conceptual, not a physical floorplan.
-  const series=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
-  const box=(x,y,w,h,fill,more='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${more}/>`;
-  const pin=(x,y,r,f,more='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${more}/>`;
-  const line=(d,c,w=1,extra='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${extra}/>`;
-  const group=(transform,body,extra='')=>`<g transform="${transform}" ${extra}>${body}</g>`;
-  const four=fn=>series(4,i=>group(`rotate(${90*i})`,fn(i)));
-  const ramp=(id,a,b,c)=>`<linearGradient id="${id}" x2="0.8" y2="1"><stop stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
-  const pattern=(id,w,h,shape)=>`<pattern id="${id}" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${shape}</pattern>`;
-  const defs=`
-    ${ramp('surface','#f5fbff','#d4e8ff','#86b8ff')}
-    ${ramp('substrate','#3054ad','#123d99','#022364')}
-    ${ramp('memory','#518bff','#1852dc','#0b2a9e')}
-    ${ramp('silicon','#81cbff','#3b85fc','#2251d7')}
-    ${ramp('rim','#163494','#416dea','#0c2781')}
-    ${ramp('pins','#eef9ff','#6da3f2','#b6e8ff')}
-    ${pattern('grid',42,21,line('M0 0L42 21M0 21L42 0','#91b2ec',.55))}
-    ${pattern('cells',4,4,box(.4,.4,3,3,'#306eff')+box(0,0,.4,4,'#eefaff')+box(0,0,4,.4,'#97d9ff'))}
-    ${pattern('array',5,4,box(0,0,1.1,4,'#90d8ff')+box(2,0,.7,4,'#fff')+box(0,0,5,.3,'#bdd5ff'))}
-    ${pattern('logic',17,14,line('M0 1h9v5h8M0 5h6v4h6v5M0 11h4v3M12 0v3h5','#7eccff',.65)+pin(9,1,1,'#b0e1ff')+pin(4,11,.85,'#fff'))}
-    <radialGradient id="fade"><stop offset=".32" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
-    <mask id="wash"><ellipse cx="333" cy="235" rx="360" ry="245" fill="url(#fade)"/></mask>
-    <filter id="blur" x="-55%" y="-75%" width="210%" height="250%"><feGaussianBlur stdDeviation="13"/></filter>
-    <filter id="soft" x="-30%" y="-35%" width="160%" height="170%"><feGaussianBlur stdDeviation="5"/></filter>`;
-  function plane(y,r,h,top,left,right,skin,side){
-    const b=2*r*.46,a=2*r*.845, face=(x,fill)=>`<path d="M0 ${y+b}l${x} -${b}v${h}l${-x} ${b}z" fill="${fill}"/>`;
-    return group('translate(330 0)',face(-a,left)+face(a,right)+
-      (side ? series(2,i=>group(`translate(0 ${y+b}) scale(${i?-1:1} 1) skewY(-28.57)`,series(36,j=>box(j*a/37+5,1.6,a/80,h-3.2,'url(#pins)')))):'')+
-      group(`matrix(.845 .46 -.845 .46 0 ${y})`,box(-r,-r,2*r,2*r,top,'stroke="#366be0" stroke-width=".9"')+skin));
-  }
-  function chip(zh){
-    const field=box(0,0,660,470,'url(#grid)','opacity=".52"')+
-      group('matrix(.845 .46 -.845 .46 330 300)',four(k=>series(15,i=>{
-        let x=(i-7)*14.5,y=166+7*(i%4),dx=(i<7?-1:1)*(10+i%5*6),dy=y+60+i%3*45;
-        return line(`M${x} 114V${y}l${dx} ${Math.abs(dx)}V${dy}`,'#82aaff',i%6===0?1.8:.85)+pin(x+dx,dy,2.45,'#fff','stroke="#6799fb" stroke-width="1.3"');
-      })));
-    const pads=four(()=>series(29,i=>box(-110+7.77*i,-122,4.8,8.5,'url(#pins)','rx=".8"')+pin(-108+i*7.77,-110,1.3,'#a2daff')));
-    const fan=four(()=>series(21,i=>{
-      const x=(i-10)*10,dx=-.31*x;
-      return line(`M${x} -106v7l${dx} ${Math.abs(dx)}V-53`,'#8ed9ff',.85)+pin(x,-106,1.45,'#ecfbff');
-    }));
-    const bottom=plane(288,126,16,'url(#substrate)','#173476','#071e5b',
-      box(-109,-109,218,218,'url(#logic)','opacity=".42"')+pads+fan+box(-78,-78,156,156,'#2351ba','stroke="#9ae9ff"'),true);
-    const guides=series(2,k=>group(`translate(330 0) scale(${k?1:-1} 1)`,
-      line('M176 130V305M100 171V337M55 203V375','#558cf5',.9,'stroke-dasharray="3 5" opacity=".65"')));
-    const compute=plane(211,111,10,'url(#memory)','#1848b8','#0a2c93',
-      box(-108,-108,216,216,'url(#logic)','opacity=".72"')+
-      four(k=>series(5,i=>box(-94+i*37,-98,30,28,i%2?'#2255cf':'#11389a','stroke="#97dcff"')+
-        box(-91+i*37,-95,24,22,'url(#cells)','opacity=".8"'))+
-        series(18,i=>line(`M${i*9.5-80} -69v9l${i%2?5:-5} 5v22`,'#a9deff',.8))+
-        series(26,i=>box(-99+7.7*i,-108,3.3,4.2,'#d0eaff'))));
-    const array=plane(126,99,9,'url(#surface)','#2456c6','#123896',
-      box(-95,-95,190,190,'url(#silicon)')+
-      four(k=>series(2,i=>series(2,j=>{
-        const x=-90+i*42, y=-90+j*42;
-        return box(x,y,40,39,'#122f9e','stroke="#d4f9ff" stroke-width="1"')+
-          box(x+1.5,y+1.5,37,34,i===j?'url(#memory)':'url(#silicon)')+
-          box(x+1.5,y+1.5,37,34,'url(#array)','opacity=".72"')+
-          series(3,a=>line(`M${x+2} ${y+9+a*9}h36`,'#142b97',.8))+
-          series(6,a=>box(x+2+a*6.1,y+36.5,4,1.5,'#83cdff'));
-      }))+
-      series(6,i=>line(`M${i*1.7-4.3} -95V-6`,'#c5faff',.9))+
-      series(30,i=>box(-91+6*i,-98,3.6,1.8,'#467ff2')))+
-      box(-6,-6,12,12,'#e9f7ff','stroke="#195ce2"')+box(-3,-3,6,6,'#174fda'),true);
-    const call=(x,y,tx,ty,name,flipped=false)=>{
-      const s=flipped?-1:1;
-      return line(`M${x} ${y}L${x+s*Math.abs(ty-y)} ${ty}H${tx-s*10}`,'#3a66c2',1.1)+
-        pin(x,y,4.8,'white','stroke="#225ade" stroke-width="1"')+pin(x,y,2.35,'#215dec')+
-        `<text x="${tx}" y="${ty+4.8}" text-anchor="${flipped?'end':'start'}" class="die-caption">${name}</text>`;
-    };
-    const balls=series(2,k=>group(`translate(330 0) scale(${k?-1:1} 1)`,series(22,i=>pin(8+i*9.36,424-i*5.10,3.1,'url(#rim)'))));
-    return `<svg class="die" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 466" role="img" aria-label="${zh?'存储阵列、计算逻辑和互连的分层示意图':'Exploded schematic of memory arrays, compute logic, and interconnects'}">
-      <defs>${defs}</defs><g mask="url(#wash)">${field}</g>
-      <path d="M109 313L330 202L551 313L330 439Z" opacity=".26" fill="#3260c8" filter="url(#blur)"/>
-      ${balls+bottom+guides}
-      <path d="M143 271L330 167L517 271L330 375Z" opacity=".36" fill="#021644" filter="url(#soft)"/>
-      ${compute}
-      <path d="M164 193L330 101L496 193L330 284Z" opacity=".27" fill="#001053" filter="url(#soft)"/>
-      ${array}
-      ${call(413,100,503,50,zh?'存储阵列':'Memory array')}
-      ${call(188,218,109,162,zh?'计算逻辑':'CIM logic',true)}
-      ${call(474,321,542,368,zh?'互连层':'Interconnect')}
-      </svg>`;
-  }
-
-
-  const panels={
-    anchor(){
-      const dots=series(44,i=>{
-        const x=i*6+46,val=Math.sin(i*.34)*8+Math.cos(i*.7)*6+Math.sin(i*.12)*11+(i===9?48:i===26?31:i===33?-36:0);
-        const c=Math.abs(val)>27?'#1544c6':'#548bf6';
-        return line(`M${x} 87v${-val}`,c,3.15)+pin(x,87-val,1.8,c);
-      });
-      const waves=series(10,k=>{
-        let points=Array.from({length:161},(_,i)=>{
-          const x=i*2.5,y=84+(k-4.5)*6+(18+Math.sin(i*.039)*12)*Math.sin(i*.105+k*.28)+Math.cos(i*.24+.09*k)*4;
-          return (i?'L':'M')+x+','+y.toFixed(2);
-        });
-        return line(points.join(''),'#4383f5',.8,'opacity=".28"');
-      });
-      return waves+line('M18 87H342','#658fe3',.7)+dots+
-      line('M40 64H94V30H106V67H197V49H209V83H239V125H251V109H320','#1c50c4',1.35,'stroke-dasharray="4 3"')+
-      pin(100,30,4,'#fff','stroke="#164cda" stroke-width="2"')+pin(202,49,4,'#fff','stroke="#164cda" stroke-width="2"')+pin(244,125,4,'#fff','stroke="#164cda" stroke-width="2"');
-    },
-    blin(){
-      const links=[],nodes=[];
-      const grid=[4,6,5,3].map((n,i)=>Array.from({length:n},(_,j)=>[74+i*70,85+(j-(n-1)/2)*25]));
-      grid.forEach((layer,i)=>layer.forEach(([x,y],j)=>{
-        if(i<3)grid[i+1].forEach(([u,v],k)=>{
-          const on=[2,2,1,1][i]===j&&[2,2,1,1][i+1]===k;
-          links.push(line(`M${x} ${y}L${u} ${v}`,'#068785',on?2.4:.8,`opacity="${on?1:.37}"`));
-        });
-        const on=j===[2,2,1,1][i];
-        nodes.push(pin(x,y,on?7:5.25,on?'#078783':'#e1fffb','stroke="#04817e" stroke-width="1.3"')+pin(x,y,2,on?'#fff':'#2ba99d'));
-      }));
-      const spikes=series(4,j=>line(`M-5 ${47.5+j*25}h${j*7+12}l3 -2l2 -14l4 22l3 -6h12l3 -3l3 -13l2 17h${45-j*7}`,'#118f85',1.1))+
-        series(3,j=>line(`M290 ${60+j*25}h${j*8+9}l4 -2l3 -17l3 25l3 -6h9l4 -2l2 -14l3 17h40`,'#077d78',1.2));
-      return spikes+links.join('')+nodes.join('');
-    },
-    edram(){
-      const back=series(2,s=>group(`translate(180 0) scale(${s?-1:1} 1)`,series(9,i=>
-        line(`M69 ${103-i*6}h${23+i*4}l18 -14h85`,'#9061d9',.85,'opacity=".54"')+pin(92+i*4,103-i*6,1.8,'#9160de'))));
-      const grid=series(3,k=>{
-        const bits=series(8,i=>series(8,j=>box(i*12-47.4,j*12-47.4,10.4,10.4,(i+j*3+k)%7==1?'#f7f2ff':i<4?'#ab8ded':'#7552c9')));
-        const plane=box(-50,-50,100,100,'#f9f7ff','stroke="#6136b2" stroke-width="1.6"');
-        return group(`translate(180 ${111-k*26})`,
-          `<path d="M-87 0L0 38L87 0v6L0 44L-87 6Z" fill="#6141ae"/><path d="M-87 0L0 38v6L-87 6Z" fill="#9470df"/>`+
-          group('matrix(.87 .38 -.87 .38 0 0)',plane+bits));
-      });
-      return back+grid;
-    }
-  };
-  function thumb(id){
-    return `<svg aria-hidden="true" viewBox="0 0 360 172" class="diagram" preserveAspectRatio="xMidYMid meet">${panels[id]()}</svg>`;
-  }
-  window.Illustrations={chip,thumb};
-
+globalThis.Draw = (()=>{
+ const rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join("");
+ const r=(x,y,w,h,c,a="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${a}/>`;
+ const c=(x,y,z,f,a="")=>`<circle cx="${x}" cy="${y}" r="${z}" fill="${f}" ${a}/>`;
+ const p=(d,s,w=1,a="",f="none")=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" ${a}/>`;
+ const g=(t,k,a="")=>`<g transform="${t}" ${a}>${k}</g>`;
+ const use=(id,x=0,y=0,a='')=>`<use href="#${id}" x="${x}" y="${y}" ${a}/>`;
+ const rot=(n,fn)=>rep(n,i=>g(`rotate(${i*360/n})`,fn(i)));
+ const pat=(id,w,h,k)=>`<pattern id="${id}" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${k}</pattern>`;
+ const sv=(box,data,cls="")=>`<svg class="${cls}" viewBox="${box}" xmlns="http://www.w3.org/2000/svg" width="100%" aria-hidden="true">${data}</svg>`;
+ const m=(n,k)=>Number((Math.sin(n*97.387+204.1234*k)*404.57+500)%1);
+ const serif=(s,x,y,color,fs=13,attr='')=>`<text x="${x}" y="${y}" fill="${color}" font-size="${fs}" ${attr}>${s}</text>`;
+ 
+function plate(){
+ const ink='#31291f',light='#71675c',warm='#a83d22',ochre='#d5976a',paper='#faf8f1',shade='#f0e8d9';
+ const outline=(x,y,w,h,k=ink,t=1,fill=paper,st='')=>r(x,y,w,h,fill,`stroke="${k}" stroke-width="${t}" ${st}`);
+ const rot4=(fn)=>rot(4,fn);
+ const wires=(n,x,y,d,h,color,t=.78)=>rep(n,j=>p(`M${x+j*d} ${y}v${h}`,color,t));
+ const pin=(x,y,rad=2.1,clr=ink)=>c(x,y,rad,paper,`stroke="${clr}" stroke-width="1.1"`);
+ const part=(num,inner)=>`<g class="tier ${['one','two','three'][num-1]}" data-region="${num}">${inner}</g>`;
+ const defs=pat('linefill',3.7,5,p('M.8 0V5',ink,.74)+p('M2 0V5',light,.22))+
+  pat('fillgrid',6,6,r(0,0,6,6,'#f5f0e6')+p('M.6 0V6M3.6 0V6',ink,.9)+p('M0 2.5H6',ink,.52))+
+  pat('thinred',3.5,5,p('M.9 0V5',warm,1.35))+
+  pat('salt',5,5,c(1.8,1.8,.64,ink))+
+  pat('diag',5,5,p('M-1 4L4 -1M0 8L8 0M3 7L7 3',ink,.78))+
+  pat('pmetal',24,16,r(0,0,24,16,'#f6ebdb')+r(0,1,12,3,warm)+r(15,1,8,4,'url(#thinred)')+p('M1 6h12l2 2h8M2 14V9h10v5H8m6-3h9v4',warm,1)+c(5,12,1.4,warm))+
+  `<g id="die-pad">${outline(-4.8,-4.8,9.6,9.6,ink,.82)}${outline(-3.3,-3.3,6.6,6.6,light,.46,'url(#diag)')}${r(-1,-1,2,2,ink)}</g>
+  <g id="die-array">${outline(0,0,65,44,ink,1)}
+   ${r(1.5,1.5,62,36,'url(#fillgrid)')}${r(1.5,39,62,3.5,'url(#linefill)')}
+   ${rep(3,n=>p(`M1 ${10+n*9}h63`,light,.75))}${p('M32.5 1V38M1 38H64',ink,.85)}
+  </g>
+  <g id="cim-tile">${outline(0,0,67,28,warm,1.15)}
+   ${rep(8,j=>outline(1.8+j*8,1.7,6.8,13.7,warm,.65,j%3?'url(#thinred)':warm))}
+   ${r(1.7,16.5,63,9.7,'url(#pmetal)')}${p('M2 20H65',warm,.65)}
+  </g>
+  <g id="die-port">${outline(-1.5,-1.5,3,3,warm,.7,paper)}${c(0,0,.72,warm)}</g>
+  <g id="mark-ref">${p('M-5 0H5M0 -5V5',light,.75)}</g>
+  <clipPath id="lens"><circle r="72"/></clipPath>`;
+ const braces=rot4(()=>p('M-215 -168v-47h47M-192 -211H192',light,.65,'stroke-dasharray="1.5 3"')+use('mark-ref',-215,-215)+use('mark-ref',0,-211)+use('mark-ref',215,0));
+ const frame=outline(-202,-202,404,404,ink,1.55)+outline(-199,-199,398,398,ink,.86)+outline(-182,-182,364,364,ink,1.12,'url(#salt)')+outline(-178,-178,356,356,ink,1.24,paper)+
+  rot4(()=>use('die-pad',-190,-190)+rep(30,j=>use('die-pad',-178.5+j*12.3,-190)));
+ const pads=rot4(()=>rep(30,j=>{
+  let a=-178.5+j*12.3,q=3+(j%4);
+  return p(`M${a-2} -185v${q}l2 2v16M${a+2} -185v${q+2}l2 2v14`,ink,.61)
+ })+p('M-178 -176H178M-178 -174H178',light,.6));
+ const quadrant=(signx,signy,arr)=>g(`scale(${signx} ${signy})`,arr);
+ const four=fn=>rep(4,j=>quadrant(j%2===0?1:-1,j<2?1:-1,fn(j)));
+ const array=four(()=>outline(16,52,142,122,ink,1,shade)+
+  rep(2,k=>rep(2,j=>use('die-array',19+69*k,59+47*j)))+
+  outline(19,154,134,16,ink,.73,'url(#linefill)')+
+  rep(11,j=>r(21+j*12,156,9,3,ink))+
+  rep(8,j=>p(`M${19+j*17} 153v17`,ink,.65))+
+  p('M19 164h134M19 157h134M19 56h135',ink,.7));
+ const alu=four(()=>outline(16,14,142,36,warm,1.1,'#f5e7d7')+
+  use('cim-tile',18,17)+use('cim-tile',88,17)+
+  rep(17,j=>p(`M${22+j*8} 45v9`,warm,.65))+
+  outline(160,14,13.6,160,warm,.9,'url(#pmetal)')+p('M160 51h14M160 105h14M160 151h14',paper,1.8));
+ const buses=rot4(()=>wires(9,-9.2,13,2.3,162,ink,.78)+
+  rep(4,k=>rep(2,i=>{let sign=i?1:-1;return p(`M${sign*(2+k*2)} 172V${154-k*14}l${sign*(9-k*2)} ${-9+2*k}h${sign*5}`,k%2?warm:ink,1)}))+
+  rep(10,k=>p(`M${-9+2*k} 173V42`,k%3?ink:warm,.4))+
+  rectbus())+outline(-12,-12,24,24,ink,1,'url(#diag)')+outline(-8,-8,16,16,warm,1.1,'url(#thinred)');
+ function rectbus(){return outline(160,-9,13,18,ink,1,'url(#diag)')}
+ const die=g('translate(257 239)',braces+frame+part(1,array)+part(2,alu)+part(3,pads+buses));
+ const zoom=part(1,g('translate(558 105)',
+   c(0,0,79,paper,`stroke="${ink}" stroke-width="1.35"`)+c(0,0,76,paper,`stroke="${ink}" stroke-width=".65"`)+
+   `<g clip-path="url(#lens)">`+r(-78,-78,156,156,paper)+
+    rep(7,j=>rep(7,k=>{
+      let x=(j-3)*27,y=(k-3)*21,selected=j===3&&k===3;
+      return outline(x-8.5,y-5.7,17,11.4,selected?warm:ink,1.1,selected?'#f4d6bb':'url(#salt)')+
+       p(`M${x-12} ${y}h3.5m17 0h3.5M${x} ${y-6}v-4.5`,selected?warm:ink,.95);
+    }))+
+    rep(7,j=>{let x=(j-3)*27,y=(j-3)*21;return p(`M${x-12} -78v156M${x+12} -78v156`,j===3?warm:ink,j===3?1.9:1.1)+p(`M-76 ${y-10}h152`,j===3?warm:ink,j===3?1.85:1)})+
+    outline(-8.5,-5.7,17,11.4,warm,1.45,warm)+r(-3.5,-2,7,4,paper)+use('die-port',-12,0)+use('die-port',12,0)+
+    `</g>`+c(0,0,72,'none',`stroke="${ink}" stroke-width="1"`))+
+    p('M368 113 521 35M369 135 535 180',warm,.95,'stroke-dasharray="4 3"')+
+    c(363,124,13,'none',`stroke="${paper}" stroke-width="4"`)+c(363,124,13,'none',`stroke="${warm}" stroke-width="1.9"`)+c(363,124,2.6,warm));
+ const note=(num,path,x,y,dx,dy,k)=>part(num,p(path,paper,3.6)+p(path,k,1.1)+c(x,y,3.4,k,`stroke="${paper}" stroke-width="1"`)+c(dx,dy,13.1,paper,`stroke="${k}" stroke-width="1.15"`)+serif('i'.repeat(num),dx,dy+5.5,k,17,'font-family="Georgia" font-style="italic" text-anchor="middle"'));
+ const legends=note(1,'M559 185v21',559,185,559,218,ink)+
+  note(2,'M363 269h121l46 46h29',363,269,559,315,warm)+
+  note(3,'M257 340v24l65 65h237',257,340,559,429,ink);
+ return sv('0 0 660 482',`<defs>${defs}</defs>`+die+zoom+legends,'plate');
+}
+return {plate};
 })();
-

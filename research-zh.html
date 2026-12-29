@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>研究 · 刘汝晖 · 存储器电路与人工智能硬件</title>
+  <meta name="description" content="按研究方向与团队查找 11 个项目，涵盖大模型推理、混合精度 SRAM、神经形态电路与神经网络处理器。">
+  <meta name="theme-color" content="#faf8f1">
+  <link rel="canonical" href="https://ruhui-liu.github.io/research-zh.html">
+  <link rel="alternate" hreflang="en" href="https://ruhui-liu.github.io/research.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://ruhui-liu.github.io/research-zh.html">
+  <link rel="alternate" hreflang="x-default" href="https://ruhui-liu.github.io/research.html">
+  <meta property="og:title" content="研究 · 刘汝晖 · 存储器电路与人工智能硬件">
+  <meta property="og:description" content="按研究方向与团队查找 11 个项目，涵盖大模型推理、混合精度 SRAM、神经形态电路与神经网络处理器。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ruhui-liu.github.io/research-zh.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://ruhui-liu.github.io/assets/ruhui-research.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="刘汝晖的存储器电路研究与平面芯片示意图">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg?v=6aa7433d26" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=6aa7433d26">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"研究 · 刘汝晖 · 存储器电路与人工智能硬件","url":"https://ruhui-liu.github.io/research-zh.html","description":"按研究方向与团队查找 11 个项目，涵盖大模型推理、混合精度 SRAM、神经形态电路与神经网络处理器。","inLanguage":"zh-CN","author":{"@type":"Person","@id":"https://ruhui-liu.github.io/#ruhui-liu","name":"Ruhui Liu","alternateName":"刘汝晖","url":"https://ruhui-liu.github.io/","image":"https://ruhui-liu.github.io/assets/portrait.jpg","sameAs":["https://github.com/ruhui-liu","https://www.aminer.cn/profile/638b6e6fcba47807f61b79d2"],"affiliation":[{"@type":"Organization","name":"The University of Tokyo"},{"@type":"Organization","name":"MEMARC"}],"knowsAbout":["Memory circuits","Computing in memory","Efficient inference","Neuromorphic computing"]}}</script>
+  <script defer src="data.js?v=6aa7433d26"></script>
+  <script defer src="app.js?v=6aa7433d26"></script>
+  <noscript><style>.rs-bar,.lib-copy,.lib-filters,.lib-kinds,[data-top],#menu-trigger,.rs-enlarge,[data-js-only],.bench-choices{display:none!important}.story .rs-art,.plate-fig figcaption button{cursor:default}.benchmark .bench-results::before{content:"OutlierCIM"}.benchmark .bench-results{flex-wrap:wrap}.plate-fig [data-region]{cursor:default!important}@media(max-width:820px){.b .mast .bar{flex-wrap:wrap;height:auto;padding-top:16px}.b #site-nav{position:static;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;padding:5px 0;width:100%;order:3;border:0;gap:16px;box-shadow:none}.b #site-nav a{border:0;font-size:14px}}</style></noscript>
+</head>
+<body class="b internal" data-page="research">
+  <a href="#main" class="skip">跳至正文</a>
+<header class="mast"><div class="w bar"><a class="logotype" href="zh.html"><svg aria-hidden="true" class="emblem" width="37" height="37" viewBox="0 0 40 40"><path d="M2 2h36v36H2zM7 6v10m4-10v10m4-10v10m10-10v10m4-10v10m4-10v10M7 24v10m4-10v10m4-10v10m10-10v10m4-10v10m4-10v10M2 20h36M20 2v36" stroke="currentColor" stroke-width="2.1" fill="none"/><path d="M17 17h6v6h-6z" fill="currentColor"/></svg><span class="mast-name">刘汝晖</span><span lang="en" class="other-name">Ruhui Liu</span></a><nav id="site-nav" aria-label="站点导航"><a href="research-zh.html" aria-current="page">研究</a><a href="publications-zh.html" >论文与专利</a><a href="about-zh.html" >关于我</a><a class="cvlink" href="assets/Ruhui_Liu_CV_Chinese_Public.pdf?v=20261217" target="_blank" rel="noopener noreferrer"><span class="withicon">简历 <svg aria-hidden="true" class="icon i-launch" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></nav><div class="top-controls"><a href="research.html" data-lang lang="en" aria-label="Switch to English">EN</a><button id="menu-trigger" aria-expanded="false" aria-controls="site-nav" aria-label="导航菜单"><svg aria-hidden="true" class="icon i-menu" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
+<main id="main" tabindex="-1"><div class="w catalogue">
+      <div class="rs-lead"><h1>研究项目</h1><p>少数极大的激活值，可能让整组运算都要增加位宽。一个神经元胜出，可能触发数百个权重的更新。研究这些问题时，我会先弄清哪些比特需要搬运、哪些需要改写，再看有多少工作可以直接在存储阵列里完成。</p></div>
+      <div class="rs-bar" role="group" aria-label="筛选研究项目">
+        <label class="rs-choice">
+      <span>研究方向</span>
+      <span class="rs-select"><select data-rs-filter="area" aria-controls="rs-index">
+        <option value="">全部方向</option>
+        <option value="inference">大模型推理</option><option value="circuits">混合精度 SRAM</option><option value="learning">片上学习与神经形态电路</option><option value="processors">神经网络处理器</option>
+      </select><svg aria-hidden="true" class="icon i-down" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
+    </label>
+        <label class="rs-choice">
+      <span>研究团队</span>
+      <span class="rs-select"><select data-rs-filter="team" aria-controls="rs-index">
+        <option value="">全部团队</option>
+        <option value="memarc">MEMARC</option><option value="utokyo">东京大学</option><option value="nthu">国立清华大学</option>
+      </select><svg aria-hidden="true" class="icon i-down" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
+    </label>
+        <div class="rs-summary">
+          <span role="status" aria-live="polite" aria-atomic="true" data-rs-count>11 个项目</span>
+          <button type="button" data-rs-reset aria-controls="rs-index" disabled>查看全部</button>
+        </div>
+      </div>
+      <div id="rs-index"><section class="rs-area" aria-labelledby="rs-title-inference">
+      <div class="rs-about">
+        <span class="rs-index" aria-hidden="true">01</span>
+        <h2 id="rs-title-inference">大模型推理中的存储与计算</h2>
+        <p>我研究数值精度如何影响运算位宽，以及模型逐个生成词元时，保存上下文需要多少存储空间和能量。</p>
+      </div>
+      <ul class="rs-entries"><li><a class="rs-entry" href="anchor-zh.html"><span class="rs-name">低比特推理加速器 ANCHOR</span>
+      <span class="rs-query">少数极大的激活值，是否必须决定整组运算的位宽？</span>
+      <span class="rs-meta"><span>MEMARC</span><span>2025.06 – 2026.11</span></span>
+      <svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a class="rs-entry" href="gc-edram-zh.html"><span class="rs-name">面向键值缓存的增益单元 eDRAM</span>
+      <span class="rs-query">随着上下文变长，设备还需要为早期词元保留多少位精度？</span>
+      <span class="rs-meta"><span>MEMARC</span><span>2026.11 – 至今</span></span>
+      <svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a class="rs-entry" href="state-caching-zh.html"><span class="rs-name">线性注意力的递推状态缓存</span>
+      <span class="rs-query">模型拒绝一个投机生成的词元后，怎样找回处理它之前的状态？</span>
+      <span class="rs-meta"><span>MEMARC</span><span>2026.11 – 至今</span></span>
+      <svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li></ul>
+    </section><section class="rs-area" aria-labelledby="rs-title-circuits">
+      <div class="rs-about">
+        <span class="rs-index" aria-hidden="true">02</span>
+        <h2 id="rs-title-circuits">混合精度 SRAM 电路</h2>
+        <p>在存内计算（CIM）电路中，在哪一步把模拟信号转成数字量，会同时影响精度和面积。我从读出电路、运算单元和可复用存储宏三个层面研究这个问题。</p>
+      </div>
+      <ul class="rs-entries"><li><a class="rs-entry" href="hybrid-sram-zh.html"><span class="rs-name">在同一 SRAM 阵列中处理浮点与整数运算</span>
+      <span class="rs-query">浮点运算的哪些部分可以和整数运算共用电路？</span>
+      <span class="rs-meta"><span>东京大学</span><span>2024.03 – 至今</span></span>
+      <svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a class="rs-entry" href="multibit-readout-zh.html"><span class="rs-name">384 kb SRAM 存内计算宏的多比特读出</span>
+      <span class="rs-query">如果部分和很小，读出电路还需要逐一判定所有位吗？</span>
+      <span class="rs-meta"><span>国立清华大学</span><span>2019.09 – 2020.09</span></span>
+      <svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a class="rs-entry" href="analog-cim-compiler-zh.html"><span class="rs-name">模拟存内计算宏编译器</span>
+      <span class="rs-query">如何让不同的大模型加速器复用同一套模拟存内计算电路？</span>
+      <span class="rs-meta"><span>MEMARC</span><span>2025.06 – 至今</span></span>
+      <svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li></ul>
+    </section><section class="rs-area" aria-labelledby="rs-title-learning">
+      <div class="rs-about">
+        <span class="rs-index" aria-hidden="true">03</span>
+        <h2 id="rs-title-learning">片上学习与神经形态电路</h2>
+        <p>训练会改变网络访问权重的方式。我研究如何在芯片上生成权重、沿两个方向读取同一组权重，以及在神经元胜出后更新整列突触。</p>
+      </div>
+      <ul class="rs-entries"><li><a class="rs-entry" href="blin-cim-zh.html"><span class="rs-name">BLIN-CiM 与推挽式 SRAM 突触</span>
+      <span class="rs-query">一个神经元胜出后，阵列能多快更新它的全部输入权重？</span>
+      <span class="rs-meta"><span>东京大学</span><span>2025.08 – 至今</span></span>
+      <svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a class="rs-entry" href="transposable-sram-zh.html"><span class="rs-name">支持推理与训练的双向 SRAM 阵列</span>
+      <span class="rs-query">训练芯片能否只存一份权重，就同时使用原矩阵和转置矩阵？</span>
+      <span class="rs-meta"><span>国立清华大学</span><span>2018.09 – 2019.09</span></span>
+      <svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a class="rs-entry" href="random-weights-zh.html"><span class="rs-name">事件驱动计算中的随机权重生成</span>
+      <span class="rs-query">神经形态电路能否在计算单元附近直接生成随机权重？</span>
+      <span class="rs-meta"><span>东京大学</span><span>2023.04 – 2024.03</span></span>
+      <svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li></ul>
+    </section><section class="rs-area" aria-labelledby="rs-title-processors">
+      <div class="rs-about">
+        <span class="rs-index" aria-hidden="true">04</span>
+        <h2 id="rs-title-processors">神经网络处理器中的稀疏性与数据复用</h2>
+        <p>存储阵列通常一次处理一组数据。我早期参与的处理器研究探索如何把零值或相邻时刻不变的输入组织到一起，让硬件能够跳过整组运算。</p>
+      </div>
+      <ul class="rs-entries"><li><a class="rs-entry" href="rnn-processor-zh.html"><span class="rs-name">循环神经网络中相邻时刻的计算复用</span>
+      <span class="rs-query">相邻两帧变化很小时，循环神经网络可以复用多少上一步的计算？</span>
+      <span class="rs-meta"><span>国立清华大学</span><span>2019.09 – 2020.09</span></span>
+      <svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li><li><a class="rs-entry" href="cnn-processor-zh.html"><span class="rs-name">卷积神经网络处理器中的块级稀疏性</span>
+      <span class="rs-query">神经网络中的零值在什么条件下能让部分电路真正关断？</span>
+      <span class="rs-meta"><span>国立清华大学</span><span>2018.09 – 2019.09</span></span>
+      <svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></li></ul>
+    </section></div>
+      <div class="rs-end"><a class="more" href="publications-zh.html"><span class="withicon">查看全部论文与专利 <svg aria-hidden="true" class="icon i-arrow" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a></div>
+    </div></main>
+<footer class="foot" id="contact"><div class="w">
+  <div class="foot-top"><div><h2>联系我</h2><p>欢迎来信讨论论文、电路设计或研究合作。我的邮箱是 <a href="mailto:liuruhui1996@gmail.com">liuruhui1996@gmail.com</a>。</p></div>
+  <div class="foot-links"><a class="" href="https://github.com/ruhui-liu" target="_blank" rel="noopener noreferrer"><span class="withicon">GitHub <svg aria-hidden="true" class="icon i-launch" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="" href="https://www.aminer.cn/profile/638b6e6fcba47807f61b79d2" target="_blank" rel="noopener noreferrer"><span class="withicon">AMiner <svg aria-hidden="true" class="icon i-launch" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="" href="assets/Ruhui_Liu_CV_English_Public.pdf?v=20261217" target="_blank" rel="noopener noreferrer"><span class="withicon">English CV <svg aria-hidden="true" class="icon i-download" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg></span></a><a class="" href="assets/Ruhui_Liu_CV_Chinese_Public.pdf?v=20261217" target="_blank" rel="noopener noreferrer"><span class="withicon">中文简历 <svg aria-hidden="true" class="icon i-download" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg></span></a></div></div>
+  <div class="sign"><div>刘汝晖 <span aria-hidden="true">·</span> 日本东京</div><button data-top><span class="withicon">回到顶部 <svg aria-hidden="true" class="icon i-up" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3M5 10l7-7 7 7"/></svg></span></button></div>
+ </div></footer>
+</body>
+</html>
