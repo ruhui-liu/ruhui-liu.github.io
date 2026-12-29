@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" xml:lang="zh-CN" role="img" aria-labelledby="anchor-zh-title anchor-zh-desc" stroke-linecap="round" stroke-linejoin="round">
+  <title id="anchor-zh-title">ANCHOR · 激活值的两条计算路径</title>
+  <desc id="anchor-zh-desc">减去基础锚点后，关键通道上的锚点偏移由移位加法电路处理。所有通道的残差共用一条 4 位存内计算通路，分一至两轮计算。</desc>
+  <g id="anchor-zh-split">
+    <path d="M218 245H241V139H272" fill="none" stroke="#A33C23" stroke-width="3"/>
+    <path d="M267 139L276 139" fill="none" stroke="#A33C23" stroke-width="3"/>
+    <path d="M286 139L274 145L274 133Z" fill="#A33C23"/>
+    <path d="M241 245V352H272" fill="none" stroke="#1E6660" stroke-width="3"/>
+    <path d="M267 352L276 352" fill="none" stroke="#1E6660" stroke-width="3"/>
+    <path d="M286 352L274 358L274 346Z" fill="#1E6660"/>
+    <path d="M218 245L241 245" fill="none" stroke="#312C26" stroke-width="3"/>
+    <circle cx="241" cy="245" r="5.5" fill="#312C26"/>
+  </g>
+  <g id="anchor-zh-centered-input">
+    <text x="115" y="120" font-family="'Arial', 'Helvetica Neue', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="31" font-weight="700" text-anchor="middle" fill="#312C26">输入</text>
+    <path d="M19 245L211 245" fill="none" stroke="#9A907E" stroke-width="1.8"/>
+    <rect x="23.05" y="236" width="8.9" height="9" rx="0.95" fill="#312C26"/>
+    <rect x="35.55" y="245" width="8.9" height="12" rx="0.95" fill="#312C26"/>
+    <rect x="48.05" y="229" width="8.9" height="16" rx="0.95" fill="#312C26"/>
+    <rect x="60.55" y="159" width="8.9" height="86" rx="0.95" fill="#312C26"/>
+    <rect x="73.05" y="245" width="8.9" height="8" rx="0.95" fill="#312C26"/>
+    <rect x="85.55" y="233" width="8.9" height="12" rx="0.95" fill="#312C26"/>
+    <rect x="98.05" y="245" width="8.9" height="50" rx="0.95" fill="#312C26"/>
+    <rect x="110.55" y="231" width="8.9" height="14" rx="0.95" fill="#312C26"/>
+    <rect x="123.05" y="225" width="8.9" height="20" rx="0.95" fill="#312C26"/>
+    <rect x="135.55" y="245" width="8.9" height="15" rx="0.95" fill="#312C26"/>
+    <rect x="148.05" y="237" width="8.9" height="8" rx="0.95" fill="#312C26"/>
+    <rect x="160.55" y="197" width="8.9" height="48" rx="0.95" fill="#312C26"/>
+    <rect x="173.05" y="245" width="8.9" height="17" rx="0.95" fill="#312C26"/>
+    <rect x="185.55" y="235" width="8.9" height="10" rx="0.95" fill="#312C26"/>
+    <rect x="198.05" y="245" width="8.9" height="8" rx="0.95" fill="#312C26"/>
+    <text x="115" y="348" font-family="'Arial', 'Helvetica Neue', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="400" text-anchor="middle" fill="#615748">已减去基础锚点</text>
+  </g>
+  <g id="anchor-zh-anchor-offset">
+    <text x="392" y="48" font-family="'Arial', 'Helvetica Neue', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="29" font-weight="700" text-anchor="middle" fill="#A33C23">锚点偏移</text>
+    <path d="M296 139L488 139" fill="none" stroke="#9A907E" stroke-width="1.8"/>
+    <circle cx="304.5" cy="139" r="2.05" fill="#C9C0AE"/>
+    <circle cx="317" cy="139" r="2.05" fill="#C9C0AE"/>
+    <circle cx="329.5" cy="139" r="2.05" fill="#C9C0AE"/>
+    <rect x="337.55" y="75" width="8.9" height="64" rx="0.95" fill="#B94628"/>
+    <circle cx="354.5" cy="139" r="2.05" fill="#C9C0AE"/>
+    <circle cx="367" cy="139" r="2.05" fill="#C9C0AE"/>
+    <rect x="375.05" y="139" width="8.9" height="32" rx="0.95" fill="#B94628"/>
+    <circle cx="392" cy="139" r="2.05" fill="#C9C0AE"/>
+    <circle cx="404.5" cy="139" r="2.05" fill="#C9C0AE"/>
+    <circle cx="417" cy="139" r="2.05" fill="#C9C0AE"/>
+    <circle cx="429.5" cy="139" r="2.05" fill="#C9C0AE"/>
+    <rect x="437.55" y="107" width="8.9" height="32" rx="0.95" fill="#B94628"/>
+    <circle cx="454.5" cy="139" r="2.05" fill="#C9C0AE"/>
+    <circle cx="467" cy="139" r="2.05" fill="#C9C0AE"/>
+    <circle cx="479.5" cy="139" r="2.05" fill="#C9C0AE"/>
+    <text x="392" y="221" font-family="'Arial', 'Helvetica Neue', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="500" text-anchor="middle" fill="#A33C23">关键通道</text>
+    <text x="668" y="221" font-family="'Arial', 'Helvetica Neue', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="500" text-anchor="middle" fill="#312C26">2 的幂</text>
+    <path d="M504 139L542 139" fill="none" stroke="#A33C23" stroke-width="3.2"/>
+    <path d="M554 139L540 146L540 132Z" fill="#A33C23"/>
+  </g>
+  <g id="anchor-zh-residual">
+    <text x="392" y="291" font-family="'Arial', 'Helvetica Neue', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="29" font-weight="700" text-anchor="middle" fill="#1E6660">残差</text>
+    <path d="M296 352L488 352" fill="none" stroke="#9A907E" stroke-width="1.8"/>
+    <rect x="300.05" y="343" width="8.9" height="9" rx="0.95" fill="#44817C"/>
+    <rect x="312.55" y="352" width="8.9" height="12" rx="0.95" fill="#44817C"/>
+    <rect x="325.05" y="336" width="8.9" height="16" rx="0.95" fill="#44817C"/>
+    <rect x="337.55" y="330" width="8.9" height="22" rx="0.95" fill="#44817C"/>
+    <rect x="350.05" y="352" width="8.9" height="8" rx="0.95" fill="#44817C"/>
+    <rect x="362.55" y="340" width="8.9" height="12" rx="0.95" fill="#44817C"/>
+    <rect x="375.05" y="352" width="8.9" height="18" rx="0.95" fill="#44817C"/>
+    <rect x="387.55" y="338" width="8.9" height="14" rx="0.95" fill="#44817C"/>
+    <rect x="400.05" y="332" width="8.9" height="20" rx="0.95" fill="#44817C"/>
+    <rect x="412.55" y="352" width="8.9" height="15" rx="0.95" fill="#44817C"/>
+    <rect x="425.05" y="344" width="8.9" height="8" rx="0.95" fill="#44817C"/>
+    <rect x="437.55" y="336" width="8.9" height="16" rx="0.95" fill="#44817C"/>
+    <rect x="450.05" y="352" width="8.9" height="17" rx="0.95" fill="#44817C"/>
+    <rect x="462.55" y="342" width="8.9" height="10" rx="0.95" fill="#44817C"/>
+    <rect x="475.05" y="352" width="8.9" height="8" rx="0.95" fill="#44817C"/>
+    <text x="392" y="448" font-family="'Arial', 'Helvetica Neue', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="500" text-anchor="middle" fill="#1E6660">全部通道</text>
+    <path d="M504 352L542 352" fill="none" stroke="#1E6660" stroke-width="3.2"/>
+    <path d="M554 352L540 359L540 345Z" fill="#1E6660"/>
+  </g>
+  <g id="anchor-zh-shift-and-add">
+    <text x="668" y="48" font-family="'Arial', 'Helvetica Neue', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="29" font-weight="700" text-anchor="middle" fill="#312C26">移位加法</text>
+    <path d="M622 104L582 147" fill="none" stroke="#A33C23" stroke-width="2.1"/>
+    <path d="M642 104L602 147" fill="none" stroke="#A33C23" stroke-width="2.1"/>
+    <path d="M662 104L622 147" fill="none" stroke="#A33C23" stroke-width="2.1"/>
+    <path d="M682 104L642 147" fill="none" stroke="#A33C23" stroke-width="2.1"/>
+    <rect x="574" y="80" width="16" height="24" rx="1" fill="#FAF3E8" stroke="#D4A18D" stroke-width="1.35"/>
+    <rect x="574" y="147" width="16" height="24" rx="1" fill="#B94628"/>
+    <rect x="594" y="80" width="16" height="24" rx="1" fill="#FAF3E8" stroke="#D4A18D" stroke-width="1.35"/>
+    <rect x="594" y="147" width="16" height="24" rx="1" fill="#A33C23"/>
+    <rect x="614" y="80" width="16" height="24" rx="1" fill="#B94628"/>
+    <rect x="614" y="147" width="16" height="24" rx="1" fill="#B94628"/>
+    <rect x="634" y="80" width="16" height="24" rx="1" fill="#A33C23"/>
+    <rect x="634" y="147" width="16" height="24" rx="1" fill="#A33C23"/>
+    <rect x="654" y="80" width="16" height="24" rx="1" fill="#B94628"/>
+    <rect x="654" y="147" width="16" height="24" rx="1" fill="#FAF3E8" stroke="#D4A18D" stroke-width="1.35"/>
+    <rect x="674" y="80" width="16" height="24" rx="1" fill="#A33C23"/>
+    <rect x="674" y="147" width="16" height="24" rx="1" fill="#FAF3E8" stroke="#D4A18D" stroke-width="1.35"/>
+    <path d="M697 159L716 159" fill="none" stroke="#312C26" stroke-width="2.5"/>
+    <path d="M723 159L714 164L714 154Z" fill="#312C26"/>
+    <circle cx="745" cy="159" r="17.5" fill="#FFFDF7" stroke="#312C26" stroke-width="2.8"/>
+    <path d="M735.2 159L754.8 159" fill="none" stroke="#312C26" stroke-width="3.3"/>
+    <path d="M745 149.2L745 168.8" fill="none" stroke="#312C26" stroke-width="3.3"/>
+    <path d="M745 91L745 129" fill="none" stroke="#312C26" stroke-width="2.5"/>
+    <path d="M745 137L739.5 127L750.5 127Z" fill="#312C26"/>
+  </g>
+  <g id="anchor-zh-shared-four-bit-datapath">
+    <text x="668" y="291" font-family="'Arial', 'Helvetica Neue', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="29" font-weight="700" text-anchor="middle" fill="#312C26">4 位存内计算</text>
+    <rect x="590" y="348" width="38" height="43" rx="1.8" fill="#FFFDF7" stroke="#44817C" stroke-width="2" stroke-dasharray="4 4"/>
+    <rect x="582" y="330" width="38" height="43" rx="1.8" fill="#1E6660" stroke="#FFFDF7" stroke-width="1.2"/>
+    <rect x="634" y="348" width="38" height="43" rx="1.8" fill="#FFFDF7" stroke="#44817C" stroke-width="2" stroke-dasharray="4 4"/>
+    <rect x="626" y="330" width="38" height="43" rx="1.8" fill="#44817C" stroke="#FFFDF7" stroke-width="1.2"/>
+    <rect x="678" y="348" width="38" height="43" rx="1.8" fill="#FFFDF7" stroke="#44817C" stroke-width="2" stroke-dasharray="4 4"/>
+    <rect x="670" y="330" width="38" height="43" rx="1.8" fill="#1E6660" stroke="#FFFDF7" stroke-width="1.2"/>
+    <rect x="722" y="348" width="38" height="43" rx="1.8" fill="#FFFDF7" stroke="#44817C" stroke-width="2" stroke-dasharray="4 4"/>
+    <rect x="714" y="330" width="38" height="43" rx="1.8" fill="#44817C" stroke="#FFFDF7" stroke-width="1.2"/>
+    <text x="668" y="448" font-family="'Arial', 'Helvetica Neue', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="24" font-weight="500" text-anchor="middle" fill="#312C26">1 至 2 轮</text>
+  </g>
+</svg>
