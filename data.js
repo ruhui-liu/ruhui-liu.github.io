@@ -4,12 +4,12 @@ globalThis.CV_DATA = {
   "profile": {
     "name": "Ruhui Liu",
     "nameZh": "刘汝晖",
-    "email": "liuruhui1996@gmail.com",
+    "email": "liuruhui@cloud.nthu.edu.tw",
     "github": "https://github.com/ruhui-liu",
     "aminer": "https://www.aminer.cn/profile/638b6e6fcba47807f61b79d2",
     "updated": "2026-12-29",
-    "cvEn": "assets/Ruhui_Liu_CV_English_Public.pdf?v=20261217",
-    "cvZh": "assets/Ruhui_Liu_CV_Chinese_Public.pdf?v=20261217"
+    "cvEn": "assets/Ruhui_Liu_CV_English_Public.pdf?v=20261230",
+    "cvZh": "assets/Ruhui_Liu_CV_Chinese_Public.pdf?v=20261230"
   },
   "projects": [
     {
